@@ -12,6 +12,8 @@
 ## 目前收錄的分享連結
 - `tomtom-future-record-player/` — 未來唱片機工作坊（WINWIN × 通騰科技合作版）
   - 連結：https://mathewmeng.github.io/share/tomtom-future-record-player/
+- `ai3d-teacher-training/` — AI＋3D 列印小職人｜師資培訓簡報（WINWIN 2027 冬令營）
+  - 連結：https://soulmeng.com/share/ai3d-teacher-training/
 
 ## 未來如何新增分享頁
 1. 在根目錄新增一個英文小寫子資料夾，例如 `2027-workshop-demo/`。
