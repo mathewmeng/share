@@ -578,11 +578,11 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       <div class="f3">
         <table class="plan">
           <tr><th style="width:22%">時段</th><th style="width:48%">該時間要完成的主線任務</th><th>預估工時／耗材</th></tr>
-          <tr><td>Day 1 白天</td><td>名字立牌、層板 1（午休）、DrawX 卡榫小配件</td><td>1h15m・18g<br><span style="font-size:22px;color:var(--mute)">（配件 ≈15m・3g）</span></td></tr>
-          <tr><td class="night">Day 1 晚上</td><td class="night">木紋底座（固定檔・預印備品 1–2 個）</td><td class="night">4h40m・75g</td></tr>
-          <tr><td>Day 2 白天</td><td>層板 2、上蓋（午休）、粉紅環・按鍵・固定座</td><td>3h55m・56g</td></tr>
-          <tr><td class="night">Day 2 晚上</td><td class="night">AI 公仔（Hyper3D 生成・先切片確認）</td><td class="night">約 3.5h*</td></tr>
-          <tr><td>Day 3 白天</td><td>驗收補救、彩繪、NFC／電子組裝與總測試</td><td>彈性補印／支線</td></tr>
+          <tr><td>Day 1 白天</td><td>小名牌、層板 1（11:00–11:30）、層板 2（13:30–13:50）、DrawX 裝飾與卡榫</td><td>層板 1+2：2h30m・38g</td></tr>
+          <tr><td class="night">Day 1 晚上</td><td class="night">上蓋（16:20 開印・確認首層再放學）</td><td class="night">2h・30g</td></tr>
+          <tr><td>Day 2 白天</td><td>AI 公仔生成＋加底座、Gemini 音樂；上蓋補印／底座補印或自由印至 16:00</td><td>木紋底座：4h40m・75g（備品 1–2 個）</td></tr>
+          <tr><td class="night">Day 2 晚上</td><td class="night">AI 公仔（16:20 開印・過夜列印）</td><td class="night">約 3.5h*</td></tr>
+          <tr><td>Day 3 白天</td><td>圓環・按鍵・固定座・配件、電子零件組裝；公仔補印（午休）；支線列印</td><td>小件組：≈55m・9g</td></tr>
         </table>
       </div>
       <div class="f2">
@@ -591,24 +591,35 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       </div>
     </div>
   </div>
-  <aside class="notes">移除內部版號與多餘圖示，直接使用官方音樂盒示意圖與清楚的 Day 1／Day 2／Day 3 白天晚上分工表。</aside>
+  <aside class="notes">Day 1 下午先完成上蓋挖洞與 DrawX 卡榫裝飾，16:20 準時開印上蓋。圓環（原粉紅環）、按鍵、固定座與配件統一在 Day 3 早上印。</aside>
 </section>
 
-<!-- 20 用 Gemini 生成音樂並匯入 -->
+<!-- 20 用 Gemini 生成音樂並匯入（實際畫面） -->
 <section class="slide" data-title="Gemini 創作音樂與匯入 NFC" data-part="b" data-min="4">
   <h2>用 <span class="hl">Gemini</span> 創作音樂並匯入</h2>
   <div class="body">
-    <div class="g3" style="gap:26px">
-      <div class="card blue" style="padding:36px 34px"><div class="num" style="margin-bottom:18px">1</div><h3>開啟對話模式</h3><p>打開 Gemini，進入一般對話介面。</p></div>
-      <div class="card pink" style="padding:36px 34px"><div class="num pk" style="margin-bottom:18px">2</div><h3>點「＋」選創作音樂</h3><p>點選輸入框旁的 <b>＋ 號</b>，選擇「<b>創作音樂</b>」。</p></div>
-      <div class="card yellow" style="padding:36px 34px"><div class="num yl" style="margin-bottom:18px">3</div><h3>輸入提示詞生成</h3><p>描述曲風、氣氛或樂器，生成喜歡的音樂。</p></div>
-      <div class="card" style="padding:36px 34px"><div class="num gr" style="margin-bottom:18px">4</div><h3>下載 MP3</h3><p>確認試聽沒問題後，將音樂下載成 <b>MP3 檔</b>。</p></div>
-      <div class="card blue" style="padding:36px 34px"><div class="num" style="margin-bottom:18px">5</div><h3>接線匯入資料夾</h3><p>接上音樂盒傳輸線，將 MP3 放入<b>對應的資料夾</b>。</p></div>
-      <div class="card navy" style="padding:36px 34px"><div class="num yl" style="margin-bottom:18px">6</div><h3>01 對 01 貼紙</h3><p style="color:#fff">檔名與 NFC 貼紙必須一一對應：<br><b style="color:var(--yellow)">01 號檔案 ⇄ 01 號貼紙</b></p></div>
+    <div class="g3" style="gap:24px">
+      <div class="card blue" style="padding:18px 20px">
+        <div class="step" style="margin:0 0 10px;font-size:25px"><div class="num" style="width:42px;height:42px;font-size:23px">1</div>對話模式 →「＋」→ 創作音樂</div>
+        <img class="shot contain" src="assets/gemini-step1-menu.png" style="height:310px;border-radius:14px" alt="Gemini 創作音樂選單">
+      </div>
+      <div class="card pink" style="padding:18px 20px">
+        <div class="step" style="margin:0 0 10px;font-size:25px"><div class="num pk" style="width:42px;height:42px;font-size:23px">2</div>輸入提示詞（長度／人聲／類型）</div>
+        <img class="shot contain" src="assets/gemini-step2-prompt.png" style="height:310px;border-radius:14px" alt="Gemini 音樂輸入框">
+      </div>
+      <div class="card yellow" style="padding:18px 20px">
+        <div class="step" style="margin:0 0 10px;font-size:25px"><div class="num yl" style="width:42px;height:42px;font-size:23px">3</div>點下載 → 僅音訊（MP3 音軌）</div>
+        <img class="shot contain" src="assets/gemini-step3-download.png" style="height:310px;border-radius:14px" alt="下載 MP3 音軌">
+      </div>
     </div>
-    <div class="callout">課前提醒：先確認現場網路與 Gemini 帳號都能正常使用「創作音樂」功能。</div>
+    <div class="g3" style="gap:24px;margin-top:22px">
+      <div class="card" style="padding:22px 26px"><div class="step" style="margin:0;font-size:27px"><div class="num gr" style="width:46px;height:46px;font-size:25px">4</div>下載完成確認 MP3 可播</div></div>
+      <div class="card blue" style="padding:22px 26px"><div class="step" style="margin:0;font-size:27px"><div class="num" style="width:46px;height:46px;font-size:25px">5</div>接線匯入對應資料夾</div></div>
+      <div class="card navy" style="padding:22px 26px"><div class="step" style="margin:0;font-size:27px;color:var(--yellow)"><div class="num yl" style="width:46px;height:46px;font-size:25px">6</div>01 號檔案 ⇄ 01 號貼紙</div></div>
+    </div>
+    <div class="callout" style="margin-top:20px;font-size:27px">實際測試：下載選「<b>僅音訊 · MP3 音軌</b>」，課前先確認現場 Gemini 帳號可開啟「<b>創作音樂</b>」。</div>
   </div>
-  <aside class="notes">帶學生把檔名編好並貼上對應編號，才能在組裝測試時快速確認哪張 NFC 貼紙播放哪一首歌。</aside>
+  <aside class="notes">截圖為實際操作 Gemini 繁體中文介面：「對話」→ 點輸入框左側「＋」（上傳與工具）→「更多工具」→「創作音樂」。產生完成後滑過播放器點下載圖示，選「僅音訊 · MP3 音軌」。匯入時檔名與 NFC 貼紙必須 01 對 01 一一對應。</aside>
 </section>
 
 <!-- 21 B課表 Day 1 -->
@@ -616,17 +627,17 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <h2>B 課表 <span class="hl">Day 1</span>　<span style="font-size:38px;color:var(--mute)">參考版・彈性調整</span></h2>
   <div class="body">
     <table class="plan">
-      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
-      <tr><td>09:00–10:30</td><td>破冰、一對一訪談分群；<b>開場做「名字立牌」</b>放機器旁（最後可帶回家）</td><td class="hi">名字立牌（≤ 30m）</td></tr>
-      <tr><td>10:30–11:30</td><td>認識機器、進退線、一鍵列印與無底座設定；MAKER 精神</td><td class="t">自由試印／支線引導</td></tr>
-      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">層板 1（1h15m・18g）</td></tr>
-      <tr><td>13:30–14:10</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
-      <tr><td>14:10–16:30</td><td><b>DrawX 設計與修改模型</b>：在音樂盒設計卡榫＋製作小配件；剩餘時間自主支線</td><td class="t">小配件／自主支線</td></tr>
-      <tr><td>16:30–17:00</td><td>確認底座檔案與線材（75 g），統一開印並檢查第一層後放學</td><td class="night">過夜：木紋底座（4h40m）</td></tr>
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點</th><th>3D 列印機排程</th></tr>
+      <tr><td>09:00–11:00</td><td><b>確認帳號</b> → 連線並挑選顏色 → 進退線 → 教學設計並列印<b>小名牌</b></td><td class="hi">小名牌（放機器旁）</td></tr>
+      <tr><td>11:00–11:30</td><td>教學<b>下載並上傳列印層板 1</b></td><td class="noon">層板 1（午休印・1h15m）</td></tr>
+      <tr><td>13:30–13:50</td><td>起床後先<b>下載列印層板 2</b></td><td class="noon">層板 2（1h15m）</td></tr>
+      <tr><td>13:50–14:30</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">層板 2 持續列印</td></tr>
+      <tr><td>14:30–16:20</td><td>修改模型：<b>上蓋挖洞製作卡榫</b> → 用 <b>DrawX</b> 設計上面裝飾並<b>加上卡榫</b></td><td class="t">完成收件／準備上蓋檔</td></tr>
+      <tr><td>16:20–17:00</td><td><b>16:20 開始列印上蓋</b>，確認首層沒問題後再放學</td><td class="night">過夜：上蓋（2h・30g）</td></tr>
     </table>
-    <div class="callout"><b>為什麼這樣排？</b>Day 1 先學 DrawX 做立牌與配件；<b>固定底座放 Day 1 晚上印</b>，不受 AI 帳號影響！</div>
+    <div class="callout"><b>Day 1 關鍵：</b>11:00 準時上傳層板 1、13:30 起床先印層板 2、<b>16:20 準時開印上蓋</b>！</div>
   </div>
-  <aside class="notes">注意：這份課表是「參考版」並非定案。主線外的時間都可以讓學生自己安排列印，老師引導他們設計支線任務。</aside>
+  <aside class="notes">確認帳號 → 連線挑色 → 進退線 → 小名牌。小名牌放在機器旁代表這幾天是自己在用，最後可帶回家。16:20 務必確認上蓋首層沒問題再放學。</aside>
 </section>
 
 <!-- 22 B課表 Day 2 -->
@@ -634,16 +645,16 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <h2>B 課表 <span class="hl">Day 2</span>　<span style="font-size:38px;color:var(--mute)">參考版・彈性調整</span></h2>
   <div class="body">
     <table class="plan">
-      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
-      <tr><td>09:00–11:30</td><td>驗收木紋底座（失敗先用備品／白天補印）；<b>Hyper3D 公仔生成</b>（預留帳號排除緩衝）</td><td class="t">層板 2（1h15m・20g）</td></tr>
-      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">上蓋（2h・30g）</td></tr>
-      <tr><td>13:30–14:10</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
-      <tr><td>14:10–16:30</td><td><b>上蓋卡榫與小配件鬆緊測試修改</b>；<b>Gemini 音樂創作</b>；自主支線任務</td><td class="t">粉紅環・按鍵・固定座＋配件</td></tr>
-      <tr><td>16:30–17:00</td><td>檢查所有學生公仔<b>切片、支撐與工時</b>，統一開印並看第一層</td><td class="night">過夜：AI 公仔（≈3.5h）</td></tr>
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點</th><th>3D 列印機排程</th></tr>
+      <tr><td>09:00–11:30</td><td>若底座有問題，<b>早上先開始印上蓋</b>；教學用 <b>AI 生成模型</b>並上傳帳號、<b>修改加上底座</b>（放著晚上印）</td><td class="hi">補印上蓋（若有問題）</td></tr>
+      <tr><td>11:30–13:40</td><td>上蓋印好後：底座要補印的開始印底座；<b>不用補印的可自由列印到 16:00</b></td><td class="t">補印底座／自由列印</td></tr>
+      <tr><td>13:40–14:10</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">持續列印</td></tr>
+      <tr><td>14:10–16:00</td><td>教學 <b>Gemini 設計音樂</b>，及各自完成支線</td><td class="t">自由列印（至 16:00）</td></tr>
+      <tr><td>16:20–17:00</td><td><b>16:20 開始列印公仔</b>，確認首層沒問題再放學</td><td class="night">過夜：公仔（≈3.5h）</td></tr>
     </table>
-    <div class="callout"><b>Day 2 關鍵：</b>帳號問題統一在早上處理完；<b>公仔切片確認沒問題</b>再過夜印！</div>
+    <div class="callout"><b>Day 2 關鍵：</b>早上把 <b>AI 公仔加好底座</b>備用；<b>不用補印底座的人自由列印到 16:00</b>，16:20 準時開印公仔！</div>
   </div>
-  <aside class="notes">Hyper3D 初註冊送 5 點（10 次），帳號可能有問題，老師務必提前確認；若失敗可改用貓咪太空人備援。</aside>
+  <aside class="notes">注意：16:00 停止自由列印，留 20 分鐘檢查公仔檔案與線材，16:20 準時開印公仔。Hyper3D 初註冊送 5 點（10 次），帳號可能有問題，老師務必提前確認。</aside>
 </section>
 
 <!-- 23 B課表 Day 3 -->
@@ -654,11 +665,11 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       <div class="f3" style="display:flex;flex-direction:column;justify-content:center">
         <table class="plan">
           <tr><th style="width:22%">時段</th><th>課程活動與列印安排</th></tr>
-          <tr><td>09:00–11:30</td><td>驗收公仔（<b>失敗者白天補救 or 改用貓咪太空人</b>）；公仔彩繪＋<b>NFC／電子模組組裝</b></td></tr>
-          <tr><td>11:30–13:30</td><td>午休（彈性補印 or 學生自主支線作品）</td></tr>
+          <tr><td>09:00–11:30</td><td><b>早上先印：圓環、按鍵、固定座和配件</b>；並完成<b>電子零件組裝</b></td></tr>
+          <tr><td>11:30–13:30</td><td>午休：<b>若公仔失敗需要補印，就在午休時間印</b></td></tr>
           <tr><td>13:30–14:10</td><td>團康（無人機＋機器人格鬥車）</td></tr>
-          <tr><td>14:10–16:30</td><td>總測試（旋轉、按鍵、喇叭、燈效、NFC 換歌）；<b>引導支線自由列印</b></td></tr>
-          <tr><td>16:30–17:00</td><td>成果分享、帶著<b>音樂盒＋名字立牌＋支線作品</b>回家！</td></tr>
+          <tr><td>14:10–16:30</td><td>確認所有零件與功能沒問題後，<b>完成支線列印</b></td></tr>
+          <tr><td>16:30–17:00</td><td>成果分享、帶著<b>音樂盒＋小名牌＋支線作品</b>回家！</td></tr>
         </table>
       </div>
       <div class="card navy f2" style="padding:38px 38px;display:flex;flex-direction:column;justify-content:center">
@@ -667,13 +678,13 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
           <li>課前確認 Hyper3D 帳號與 5 點額度</li>
           <li>課前預印 <b>1–2 個木紋底座備品</b></li>
           <li>課前確認 <b>Gemini</b> 音樂創作順暢</li>
-          <li>Day 1/2 放學前必確認過夜件<b>第一層</b></li>
-          <li>主線外時間<b>引導學生設計支線</b></li>
+          <li>Day 1 / Day 2 <b>16:20</b> 準時開印並看首層</li>
+          <li>Day 3 早上完成<b>圓環・按鍵・固定座・電子組裝</b></li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes">完整參考規劃也已同步放在 Google 雲端硬碟「課程資訊」資料夾。實際執行時可依學生進度彈性前後微調。</aside>
+  <aside class="notes">「粉紅環」已統一改名為「圓環」。若公仔需要補印，務必抓在 Day 3 午休時間完成。</aside>
 </section>
 
 <!-- 24 三群孩子 -->
