@@ -17,95 +17,90 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0e1630;overflow:hidden;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--cream)}
-.slide{position:absolute;inset:0;display:none;padding:150px 110px 100px;
+.slide{position:absolute;inset:0;display:none;padding:138px 100px 88px;
   background:
    radial-gradient(circle at 96% 6%, var(--yellow-l) 0 190px, transparent 191px),
    radial-gradient(circle at 2% 98%, var(--pink-l) 0 230px, transparent 231px),
    var(--cream);}
 .slide.active{display:block}
-.slide.active .body > *{animation:up .45s both}
+.slide.active .body > *{animation:up .42s both}
 .slide.active .body > *:nth-child(2){animation-delay:.07s}
 .slide.active .body > *:nth-child(3){animation-delay:.14s}
 .slide.active .body > *:nth-child(4){animation-delay:.21s}
-@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.top{position:absolute;left:110px;right:110px;top:48px;display:flex;justify-content:space-between;align-items:center}
-.chip{font-weight:800;font-size:26px;padding:8px 24px;border-radius:99px;color:#fff;background:var(--blue)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.top{position:absolute;left:100px;right:100px;top:42px;display:flex;justify-content:space-between;align-items:center}
+.chip{font-weight:800;font-size:26px;padding:8px 26px;border-radius:99px;color:#fff;background:var(--blue)}
 .chip.p2{background:var(--pink)} .chip.p0{background:var(--navy)} .chip.pm{background:var(--yellow);color:var(--navy)} .chip.pb{background:#12996a}
-h2{font-size:68px;font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:14px;letter-spacing:.01em}
+h2{font-size:70px;font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:18px;letter-spacing:.01em}
 h2 .hl{background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 6px}
-.sub{font-size:32px;color:var(--mute);font-weight:600;margin-bottom:24px}
-.body{height:calc(100% - 92px);position:relative}
-.foot{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 110px;color:var(--mute);font-size:22px;font-weight:600}
+.sub{font-size:34px;color:var(--mute);font-weight:600;margin-bottom:24px}
+.body{height:calc(100% - 96px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.foot{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 100px;color:var(--mute);font-size:22px;font-weight:600}
 .foot img{height:36px;opacity:.9}
 .bar{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--yellow));width:0;transition:width .4s}
-.card{background:#fff;border-radius:30px;padding:28px 34px;box-shadow:0 10px 30px rgba(27,42,92,.10)}
-.card h3{font-size:36px;font-weight:800;margin-bottom:10px;color:var(--navy)}
-.card p,.card li{font-size:28px;line-height:1.48}
+.card{background:#fff;border-radius:30px;padding:34px 38px;box-shadow:0 10px 30px rgba(27,42,92,.10)}
+.card h3{font-size:40px;font-weight:800;margin-bottom:12px;color:var(--navy)}
+.card p,.card li{font-size:31px;line-height:1.5}
 .card.blue{background:var(--blue-l)} .card.pink{background:var(--pink-l)} .card.yellow{background:var(--yellow-l)} .card.navy{background:var(--navy);color:#fff} .card.navy h3{color:var(--yellow)}
-.row{display:flex;gap:28px;align-items:stretch}
-.col{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;gap:30px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:22px}
 .f1{flex:1}.f2{flex:2}.f3{flex:3}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-ul{list-style:none} li{padding-left:1.05em;position:relative;margin:5px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+ul{list-style:none} li{padding-left:1.05em;position:relative;margin:8px 0}
 li::before{content:"";position:absolute;left:0;top:.6em;width:.45em;height:.45em;border-radius:50%;background:var(--pink)}
 .shot{border-radius:22px;box-shadow:0 10px 28px rgba(27,42,92,.16);width:100%;object-fit:cover;background:#fff;display:block}
 .shot.contain{object-fit:contain}
-.num{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;flex:none}
+.num{width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center;flex:none}
 .num.pk{background:var(--pink)} .num.yl{background:var(--yellow);color:var(--navy)} .num.gr{background:var(--green)}
-.step{display:flex;gap:16px;align-items:center;font-size:30px;font-weight:700;margin:10px 0}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;font-size:28px;padding:10px 26px;border-radius:99px;box-shadow:0 6px 16px rgba(239,79,143,.35)}
-.tag{display:inline-block;font-weight:800;font-size:24px;padding:4px 16px;border-radius:12px;background:var(--yellow);color:var(--navy);margin-right:8px}
-.big{font-size:40px;font-weight:800}
+.step{display:flex;gap:18px;align-items:center;font-size:32px;font-weight:700;margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;font-size:28px;padding:12px 28px;border-radius:99px;box-shadow:0 6px 16px rgba(239,79,143,.35)}
+.tag{display:inline-block;font-weight:800;font-size:26px;padding:5px 18px;border-radius:12px;background:var(--yellow);color:var(--navy);margin-right:8px}
+.big{font-size:44px;font-weight:800}
 .center{text-align:center}
-table{width:100%;border-collapse:separate;border-spacing:0 10px}
-th{font-size:27px;text-align:left;padding:9px 20px;color:#fff;background:var(--navy)}
+table{width:100%;border-collapse:separate;border-spacing:0 12px}
+th{font-size:30px;text-align:left;padding:13px 24px;color:#fff;background:var(--navy)}
 th:first-child{border-radius:16px 0 0 16px} th:last-child{border-radius:0 16px 16px 0}
-td{font-size:27px;padding:13px 20px;background:#fff;line-height:1.38}
+td{font-size:30px;padding:19px 24px;background:#fff;line-height:1.4}
 td:first-child{border-radius:16px 0 0 16px;font-weight:800;background:var(--yellow-l)} td:last-child{border-radius:0 16px 16px 0}
 td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
-table.mini{border-spacing:0 8px}
-table.mini th{font-size:24px;padding:8px 18px}
-table.mini td{font-size:24px;padding:11px 18px;line-height:1.35}
-table.mini td.hi{background:#ffe3ee;font-weight:800;color:#b81f62}
-table.mini td.night{background:#1b2a5c;color:#ffc933;font-weight:800}
-table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
-.callout{margin-top:20px;background:var(--navy);color:#fff;border-radius:22px;padding:16px 32px;font-size:29px;font-weight:700}
+table.plan{border-spacing:0 12px}
+table.plan th{font-size:27px;padding:12px 22px}
+table.plan td{font-size:27px;padding:18px 22px;line-height:1.4}
+table.plan td.hi{background:#ffe3ee;font-weight:800;color:#b81f62}
+table.plan td.night{background:#1b2a5c;color:#ffc933;font-weight:800}
+table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
+.callout{margin-top:24px;background:var(--navy);color:#fff;border-radius:24px;padding:20px 36px;font-size:32px;font-weight:700}
 .callout b{color:var(--yellow)}
-.statpill{flex:1;background:var(--navy);color:#fff;border-radius:22px;padding:16px 24px;text-align:center;font-size:26px;font-weight:700}
-.statpill b{color:var(--yellow);font-size:34px;display:block;margin-top:2px}
-.part-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);border-radius:16px;padding:10px 18px;margin-top:10px;font-size:25px;font-weight:700;color:var(--ink)}
-.part-item span.meta{color:var(--blue-d);font-weight:800;white-space:nowrap;margin-left:12px}
-.card.navy .part-item{background:rgba(255,255,255,.12);color:#fff}
-.card.navy .part-item span.meta{color:var(--yellow)}
-/* flip cards (Slide 13) */
-.flip-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:8px}
-.flip-card{width:540px;height:282px;perspective:1200px;cursor:pointer;user-select:none}
+/* flip cards (2 slides: giant!) */
+.flip-row{display:flex;gap:32px;justify-content:center;align-items:stretch;width:100%}
+.flip-card{flex:1;height:540px;perspective:1400px;cursor:pointer;user-select:none}
 .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.35,.64,1)}
 .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:18px 22px;box-shadow:0 10px 26px rgba(27,42,92,.14);display:flex;flex-direction:column}
-.flip-front{background:#fff;border:4px solid transparent}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:32px;padding:26px 30px;box-shadow:0 12px 32px rgba(27,42,92,.15);display:flex;flex-direction:column}
+.flip-front{background:#fff;border:5px solid transparent}
 .flip-card[data-accent="yl"] .flip-front{background:var(--yellow-l);border-color:#f5d56d}
 .flip-card[data-accent="bl"] .flip-front{background:var(--blue-l);border-color:#b9d0ff}
 .flip-card[data-accent="pk"] .flip-front{background:var(--pink-l);border-color:#f8b4cf}
 .flip-card[data-accent="gr"] .flip-front{background:#e5f7ee;border-color:#9be0be}
 .flip-card[data-accent="wh"] .flip-front{background:#fff;border-color:#d8dfee}
-.flip-front .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.flip-front h3{font-size:27px;font-weight:900;color:var(--navy);margin:0}
-.flip-hint{font-size:18px;font-weight:800;padding:3px 12px;border-radius:99px;background:rgba(27,42,92,.10);color:var(--navy);white-space:nowrap}
-.flip-imgs{flex:1;display:flex;gap:10px;min-height:0}
-.flip-imgs img{flex:1;width:0;height:100%;object-fit:cover;border-radius:16px;background:#fff}
-.flip-back{background:var(--navy);color:#fff;transform:rotateY(180deg);justify-content:center;padding:22px 28px}
-.flip-back .bh{font-size:22px;font-weight:800;color:var(--yellow);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.flip-back .bh span{font-size:17px;color:#9fb0e0}
-.flip-back p,.flip-back li{font-size:25px;line-height:1.45;color:#fff}
+.flip-front .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.flip-front h3{font-size:34px;font-weight:900;color:var(--navy);margin:0}
+.flip-hint{font-size:21px;font-weight:800;padding:5px 16px;border-radius:99px;background:rgba(27,42,92,.10);color:var(--navy);white-space:nowrap}
+.flip-imgs{flex:1;display:flex;gap:14px;min-height:0}
+.flip-imgs img{flex:1;width:0;height:100%;object-fit:cover;border-radius:20px;background:#fff}
+.flip-back{background:var(--navy);color:#fff;transform:rotateY(180deg);justify-content:center;padding:34px 38px}
+.flip-back .bh{font-size:28px;font-weight:800;color:var(--yellow);margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.flip-back .bh span{font-size:20px;color:#9fb0e0}
+.flip-back p,.flip-back li{font-size:32px;line-height:1.55;color:#fff}
 .flip-back b{color:var(--yellow)}
-.flip-back ul{margin-top:4px}
+.flip-back ul{margin-top:8px}
+.flip-back li{margin:12px 0}
 .flip-back li::before{background:var(--yellow)}
-.flip-btn{background:var(--navy);color:#fff;border:0;border-radius:99px;padding:8px 22px;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(27,42,92,.2)}
+.flip-btn{background:var(--navy);color:#fff;border:0;border-radius:99px;padding:10px 26px;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(27,42,92,.2)}
 .yt-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:20px;background:#000;box-shadow:0 10px 26px rgba(27,42,92,.2)}
-.yt-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--blue-d);font-weight:800;font-size:22px;text-decoration:none}
+.yt-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--blue-d);font-weight:800;font-size:24px;text-decoration:none}
 .full{padding:0}
 .full .top,.full .foot{display:none}
 .notes{display:none}
@@ -157,13 +152,13 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 
 <!-- 1 封面 -->
 <section class="slide full cover" data-title="封面" data-part="0" data-min="1">
-  <div class="body" style="position:absolute;inset:0;height:auto">
+  <div class="body" style="position:absolute;inset:0;display:block">
     <img src="assets/winwin-brown.png" style="position:absolute;left:110px;top:70px;height:70px" alt="WINWIN">
     <div style="position:absolute;left:110px;top:220px;width:1000px">
       <span class="chip" style="font-size:34px;padding:10px 32px">2027 冬令營｜師資培訓</span>
       <h1 style="margin-top:36px"><span class="b">AI</span>＋<em>3D</em> 列印<br>小職人</h1>
       <p style="font-size:44px;font-weight:700;color:var(--navy);margin-top:40px">用 X-MAKER JOY AI 陪孩子<br>把想法做成看得見的作品</p>
-      <div style="margin-top:50px"><span class="pill" style="background:var(--blue)">🔧 敢動手做</span><span class="pill" style="background:var(--pink)">💪 不怕失敗</span><span class="pill" style="background:var(--yellow);color:var(--navy)">👀 看結果</span></div>
+      <div style="margin-top:50px"><span class="pill" style="background:var(--blue)">敢動手做</span><span class="pill" style="background:var(--pink)">不怕失敗</span><span class="pill" style="background:var(--yellow);color:var(--navy)">看結果</span></div>
     </div>
     <span class="dot" style="left:1080px;top:150px;width:40px;height:40px;background:var(--yellow)"></span>
     <span class="dot" style="left:1850px;top:560px;width:30px;height:30px;background:var(--pink)"></span>
@@ -178,22 +173,21 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
     <span class="float" style="right:55px;top:605px;background:var(--pink);color:#fff;animation-delay:1s">寵物小夜燈</span>
     <span class="float" style="right:470px;top:900px;background:var(--yellow);color:var(--navy);animation-delay:2s">NFC 音樂盒</span>
   </div>
-  <aside class="notes">歡迎各位老師。你們之後會代表公司到各地帶 AI＋3D 列印課。今天先快速建立 MAKER 主軸與機台操作，再進入帶課方法與 B 課表 3 日參考規劃。</aside>
+  <aside class="notes">歡迎各位老師。今天先建立 MAKER 主軸與機台操作，再進入課程介紹與 B 課表 3 日參考規劃。</aside>
 </section>
 
 <!-- 2 今天的流程 -->
 <section class="slide" data-title="今天的流程" data-part="0" data-min="1">
   <h2>今天的 <span class="hl">流程</span></h2>
   <div class="body">
-    <div class="sub">先認識精神，再學操作，最後學帶課</div>
-    <div class="g3" style="height:540px">
-      <div class="card yellow"><div class="num yl" style="margin-bottom:16px">1</div><h3>認識課程與<br>MAKER 精神</h3><ul style="margin-top:14px"><li>課程與一日作息</li><li>MAKER 精神貫穿全程</li><li>工作坊怎麼運作</li></ul></div>
-      <div class="card blue"><div class="num" style="margin-bottom:16px">2</div><h3>機台與 APP<br>快速上手</h3><ul style="margin-top:14px"><li>下載註冊・原理影片</li><li>開箱進退線・一鍵列印</li><li>無底座・15 款主題</li><li>常見障礙與排除</li></ul></div>
-      <div class="card pink"><div class="num pk" style="margin-bottom:16px">3</div><h3>帶課方法<br>（含 B 課表參考）</h3><ul style="margin-top:14px"><li>Teacher 與 Mentor</li><li>主線／支線、自由設計</li><li>B 課表 3 日參考流程</li><li>特殊狀況與角色演練</li></ul></div>
+    <div class="g3" style="flex:1;max-height:580px">
+      <div class="card yellow" style="display:flex;flex-direction:column;justify-content:center"><div class="num yl" style="margin-bottom:20px">1</div><h3>認識課程與<br>MAKER 精神</h3><ul style="margin-top:16px"><li>課程與一日作息</li><li>MAKER 精神貫穿全程</li><li>工作坊怎麼運作</li></ul></div>
+      <div class="card blue" style="display:flex;flex-direction:column;justify-content:center"><div class="num" style="margin-bottom:20px">2</div><h3>機台與 APP<br>快速上手</h3><ul style="margin-top:16px"><li>下載註冊・原理影片</li><li>開箱進退線・一鍵列印</li><li>無底座・15 款主題</li><li>常見障礙翻卡與排除</li></ul></div>
+      <div class="card pink" style="display:flex;flex-direction:column;justify-content:center"><div class="num pk" style="margin-bottom:20px">3</div><h3>課程介紹<br>（含 B 課表參考）</h3><ul style="margin-top:16px"><li>Teacher 與 Mentor</li><li>主線／支線、時間表</li><li>音樂盒任務與 Gemini 音樂</li><li>B 課表 3 日參考流程</li></ul></div>
     </div>
-    <div class="callout">用 <b>MAKER 精神</b>貫穿三個部分：敢動手做、不怕失敗、看結果</div>
+    <div class="callout">用 <b>MAKER 精神</b>貫穿全程：敢動手做、不怕失敗、看結果</div>
   </div>
-  <aside class="notes">精簡版架構：前 14 頁快速走完精神與機器操作，把更多時間留給現場實作與帶課討論。按 P 開講者視窗看備註，O 開目錄。</aside>
+  <aside class="notes">按 P 開講者視窗看備註，O 開目錄快速跳頁。</aside>
 </section>
 
 <!-- 3 課程一覽與一日作息 -->
@@ -201,20 +195,20 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <h2>課程一覽與 <span class="hl">一日作息</span></h2>
   <div class="body">
     <div class="g4">
-      <div class="card yellow center" style="padding:18px"><p style="font-size:24px">對象</p><p class="big" style="font-size:34px">小二～國二</p></div>
-      <div class="card blue center" style="padding:18px"><p style="font-size:24px">人數</p><p class="big" style="font-size:34px">8～12 人</p></div>
-      <div class="card pink center" style="padding:18px"><p style="font-size:24px">設備</p><p class="big" style="font-size:34px">一人一台</p></div>
-      <div class="card center" style="padding:18px"><p style="font-size:24px">自備</p><p class="big" style="font-size:34px">平板／Win 筆電</p></div>
+      <div class="card yellow center" style="padding:24px"><p style="font-size:26px">對象</p><p class="big" style="font-size:40px">小二～國二</p></div>
+      <div class="card blue center" style="padding:24px"><p style="font-size:26px">人數</p><p class="big" style="font-size:40px">8～12 人</p></div>
+      <div class="card pink center" style="padding:24px"><p style="font-size:26px">設備</p><p class="big" style="font-size:40px">一人一台</p></div>
+      <div class="card center" style="padding:24px"><p style="font-size:26px">自備</p><p class="big" style="font-size:40px">平板／Win 筆電</p></div>
     </div>
-    <div class="row" style="margin-top:24px">
-      <div class="col f3" style="gap:16px">
-        <div class="card" style="padding:22px 28px"><h3><span class="tag" style="background:var(--blue);color:#fff">A 課表</span>2 天・寵物小夜燈</h3><p style="font-size:26px">3D 建模設計、列印組裝、LED 燈具安裝測試　<span style="color:var(--mute)">01/21–22、01/28–29</span></p></div>
-        <div class="card" style="padding:22px 28px"><h3><span class="tag" style="background:var(--pink);color:#fff">B 課表</span>3 天・NFC 音樂盒</h3><p style="font-size:26px">Gemini AI 音樂、Hyper3D 公仔、NFC 模組 DIY　<span style="color:var(--mute)">01/25–27、02/01–03</span></p></div>
-        <div class="card navy" style="padding:20px 28px"><p style="color:var(--yellow);font-size:28px;font-weight:800">🖨 主線外時間：老師引導孩子自己設計支線作品！</p></div>
+    <div class="row" style="margin-top:26px">
+      <div class="col f3" style="gap:20px">
+        <div class="card" style="padding:28px 34px"><h3><span class="tag" style="background:var(--blue);color:#fff">A 課表</span>2 天・寵物小夜燈</h3><p style="font-size:29px">3D 建模設計、列印組裝、LED 燈具安裝測試　<span style="color:var(--mute)">01/21–22、01/28–29</span></p></div>
+        <div class="card" style="padding:28px 34px"><h3><span class="tag" style="background:var(--pink);color:#fff">B 課表</span>3 天・NFC 音樂盒</h3><p style="font-size:29px">Gemini AI 音樂、Hyper3D 公仔、NFC 模組 DIY　<span style="color:var(--mute)">01/25–27、02/01–03</span></p></div>
+        <div class="card navy" style="padding:24px 34px"><p style="color:var(--yellow);font-size:32px;font-weight:800">主線外時間：老師引導孩子自己設計支線作品！</p></div>
       </div>
-      <div class="card yellow f2" style="padding:22px 28px">
-        <h3 style="font-size:32px">📅 每日作息</h3>
-        <p style="font-size:25px;line-height:1.95">
+      <div class="card yellow f2" style="padding:28px 34px;display:flex;flex-direction:column;justify-content:center">
+        <h3 style="font-size:36px">每日作息</h3>
+        <p style="font-size:29px;line-height:2.0">
           <b>08:00–09:00</b>　報到（助教帶進教室）<br>
           <b>09:00–11:30</b>　上午課程<br>
           <b>11:30–13:30</b>　午餐／午休（機器可印）<br>
@@ -225,34 +219,34 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       </div>
     </div>
   </div>
-  <aside class="notes">整合原課程一覽與一日作息。開課地點：雙北、新竹、台中、台南、高雄。每日團康約 40 分鐘讓孩子起身活動、轉換注意力。</aside>
+  <aside class="notes">開課地點：雙北、新竹、台中、台南、高雄。每日團康約 40 分鐘讓孩子起身活動、轉換注意力。</aside>
 </section>
 
 <!-- 4 學到什麼 & MAKER 精神 -->
 <section class="slide" data-title="學習目標與 MAKER 精神" data-part="m" data-min="5">
   <h2>學習目標與 <span class="hl">MAKER 精神</span></h2>
   <div class="body">
-    <div class="row" style="margin-top:4px">
-      <div class="col f2" style="gap:16px">
-        <div class="card blue" style="padding:20px 28px"><h3>1. 機器操作</h3><p style="font-size:25px">開機 → 進退線 → 一鍵列印 → 取出</p></div>
-        <div class="card pink" style="padding:20px 28px"><h3>2. 3D 建模與 AI</h3><p style="font-size:25px">DrawX・模型修改・Hyper3D・Gemini</p></div>
-        <div class="card yellow" style="padding:20px 28px"><h3>3. 產品設計觀念</h3><p style="font-size:25px">實用・安全・美觀（敢動手、不怕失敗、看結果）</p></div>
+    <div class="row" style="flex:1;max-height:560px">
+      <div class="col f2" style="gap:20px;justify-content:space-between">
+        <div class="card blue" style="flex:1;display:flex;flex-direction:column;justify-content:center"><h3>1. 機器操作</h3><p>開機 → 進退線 → 一鍵列印 → 取出</p></div>
+        <div class="card pink" style="flex:1;display:flex;flex-direction:column;justify-content:center"><h3>2. 3D 建模與 AI</h3><p>DrawX・模型修改・Hyper3D・Gemini</p></div>
+        <div class="card yellow" style="flex:1;display:flex;flex-direction:column;justify-content:center"><h3>3. 產品設計觀念</h3><p>實用・安全・美觀</p></div>
       </div>
-      <div class="card navy f3" style="position:relative;padding:30px 36px">
-        <h3 style="font-size:40px">例子：音樂盒上的小零件</h3>
-        <div class="crop-bear" style="position:absolute;right:30px;top:30px;width:210px;height:210px"></div>
-        <div style="width:66%;margin-top:10px">
-          <div class="step" style="font-size:28px"><div class="num yl">1</div>在音樂盒上挖一個洞（做卡榫）</div>
-          <div class="step" style="font-size:28px"><div class="num yl">2</div>用 DrawX 設計一個小零件</div>
-          <div class="step" style="font-size:28px"><div class="num yl">3</div>插進洞裡，親手感受鬆緊</div>
-          <div class="step" style="font-size:28px"><div class="num yl">4</div>太鬆？太緊？改一處再試</div>
+      <div class="card navy f3" style="position:relative;padding:38px 42px;display:flex;flex-direction:column;justify-content:center">
+        <h3 style="font-size:44px">例子：音樂盒上的小零件</h3>
+        <div class="crop-bear" style="position:absolute;right:34px;top:38px;width:230px;height:230px"></div>
+        <div style="width:66%;margin-top:14px">
+          <div class="step" style="font-size:32px"><div class="num yl">1</div>在音樂盒上挖一個洞（做卡榫）</div>
+          <div class="step" style="font-size:32px"><div class="num yl">2</div>用 DrawX 設計一個小零件</div>
+          <div class="step" style="font-size:32px"><div class="num yl">3</div>插進洞裡，親手感受鬆緊</div>
+          <div class="step" style="font-size:32px"><div class="num yl">4</div>太鬆？太緊？改一處再試</div>
         </div>
-        <p style="margin-top:20px;font-size:27px;color:var(--yellow);font-weight:800">做、試、看結果、再改 ── 這就是整堂課的主軸</p>
+        <p style="margin-top:26px;font-size:32px;color:var(--yellow);font-weight:800">做、試、看結果、再改 ── 整堂課的核心主軸</p>
       </div>
     </div>
-    <div class="callout" style="font-size:28px">目標：孩子能說出<b>「我會操作 3D 列印機，我想用它來實現想法！」</b></div>
+    <div class="callout">目標：孩子能說出<b>「我會操作 3D 列印機，我想用它來實現想法！」</b></div>
   </div>
-  <aside class="notes">整場培訓主軸：機器操作只是工具，真正核心是讓孩子透過「做、試、看結果、再改」感受 MAKER 精神。</aside>
+  <aside class="notes">機器操作只是工具，真正核心是讓孩子透過「做、試、看結果、再改」感受 MAKER 精神。</aside>
 </section>
 
 <!-- 5 工作坊怎麼運作 -->
@@ -261,31 +255,35 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <div class="body">
     <div class="sub">孩子決定創作，老師提供界線與支援</div>
     <div class="g2">
-      <div class="card blue"><h3>孩子決定</h3><p>圖案、孔的位置、測試後要改哪裡。</p></div>
-      <div class="card pink"><h3>Mentor 提供</h3><p>尺寸、可用時間、安全規則和提示。</p></div>
+      <div class="card blue" style="padding:46px 44px"><h3 style="font-size:46px">孩子決定</h3><p style="font-size:36px">圖案、孔的位置、測試後要改哪裡。</p></div>
+      <div class="card pink" style="padding:46px 44px"><h3 style="font-size:46px">Mentor 提供</h3><p style="font-size:36px">尺寸、可用時間、安全規則和提示。</p></div>
     </div>
-    <div class="row" style="margin-top:34px;gap:16px;align-items:center;justify-content:center">
-      <div class="card yellow center f1"><p class="big">想點子</p></div><span class="big">→</span>
-      <div class="card blue center f1"><p class="big">試做</p></div><span class="big">→</span>
-      <div class="card pink center f1"><p class="big">同伴試用</p></div><span class="big">→</span>
-      <div class="card center f1"><p class="big">修改</p></div>
+    <div class="row" style="margin-top:46px;gap:20px;align-items:center;justify-content:center">
+      <div class="card yellow center f1" style="padding:36px"><p class="big" style="font-size:48px">想點子</p></div><span class="big">→</span>
+      <div class="card blue center f1" style="padding:36px"><p class="big" style="font-size:48px">試做</p></div><span class="big">→</span>
+      <div class="card pink center f1" style="padding:36px"><p class="big" style="font-size:48px">同伴試用</p></div><span class="big">→</span>
+      <div class="card center f1" style="padding:36px"><p class="big" style="font-size:48px">修改</p></div>
     </div>
   </div>
-  <aside class="notes">全班在同一個任務集合。熟手可先測試或挑戰支線，需要協助的孩子由助教支援。Part 2 會細談 Mentor 的問法。</aside>
+  <aside class="notes">全班在同一個任務集合。熟手可先測試或挑戰支線，需要協助的孩子由助教支援。</aside>
 </section>
 
 <!-- 6 APP 下載與帳號註冊 -->
 <section class="slide" data-title="APP 下載與帳號註冊" data-part="1" data-min="4">
   <h2><span class="hl">APP 下載</span> 與 <span class="hl">帳號註冊</span></h2>
   <div class="body">
-    <div class="g3" style="gap:22px">
-      <div class="card blue" style="padding:20px 26px"><h3 style="font-size:30px">📱 下載 APP</h3><p style="font-size:25px">平板／iPad：<b>XMAKERHD</b><br>手機：<b>XMAKER</b></p></div>
-      <div class="card yellow" style="padding:20px 26px"><h3 style="font-size:30px">⚠ 語言帳號不通用</h3><p style="font-size:25px">用哪個語言註冊，之後都用同一個版本。</p></div>
-      <div class="card" style="padding:18px 26px"><div class="step" style="margin:4px 0;font-size:25px"><div class="num" style="width:42px;height:42px;font-size:22px">1</div>選「郵箱登入」</div><div class="step" style="margin:4px 0;font-size:25px"><div class="num pk" style="width:42px;height:42px;font-size:22px">2</div>點「去註冊」</div><div class="step" style="margin:4px 0;font-size:25px"><div class="num yl" style="width:42px;height:42px;font-size:22px">3</div>完成註冊</div></div>
+    <div class="g3" style="gap:24px">
+      <div class="card blue" style="padding:24px 30px"><h3 style="font-size:32px">下載 APP</h3><p style="font-size:27px">平板／iPad：<b>XMAKERHD</b><br>手機：<b>XMAKER</b></p></div>
+      <div class="card yellow" style="padding:24px 30px"><h3 style="font-size:32px">⚠ 語言帳號不通用</h3><p style="font-size:27px">用哪個語言註冊，之後都用同一個版本。</p></div>
+      <div class="card" style="padding:20px 30px;display:flex;flex-direction:column;justify-content:center">
+        <div class="step" style="margin:5px 0;font-size:27px"><div class="num" style="width:44px;height:44px;font-size:24px">1</div>選「郵箱登入」</div>
+        <div class="step" style="margin:5px 0;font-size:27px"><div class="num pk" style="width:44px;height:44px;font-size:24px">2</div>點「去註冊」</div>
+        <div class="step" style="margin:5px 0;font-size:27px"><div class="num yl" style="width:44px;height:44px;font-size:24px">3</div>完成註冊</div>
+      </div>
     </div>
-    <div class="g2" style="margin-top:24px;gap:26px">
-      <img class="shot contain" src="assets/register-1.jpg" style="height:450px" alt="登入畫面">
-      <img class="shot contain" src="assets/register-2.jpg" style="height:450px" alt="註冊畫面">
+    <div class="g2" style="margin-top:26px;gap:28px">
+      <img class="shot contain" src="assets/register-1.jpg" style="height:500px" alt="登入畫面">
+      <img class="shot contain" src="assets/register-2.jpg" style="height:500px" alt="註冊畫面">
     </div>
   </div>
   <aside class="notes">現場確認老師都完成安裝與註冊。提醒：同一梯次建議統一使用繁體中文版帳號。</aside>
@@ -295,104 +293,103 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 <section class="slide" data-title="FDM 與光固化" data-part="1" data-min="3">
   <h2>家用 3D 列印：<span class="hl">FDM</span> 與 <span class="hl">光固化</span></h2>
   <div class="body">
-    <div class="g3" style="gap:24px;margin-top:6px">
-      <div class="card blue center" style="padding:24px"><h3 style="font-size:34px">FDM（本課機台）</h3><img src="assets/fdm-printer.png" style="height:260px;object-fit:contain;margin:8px auto;display:block" alt="FDM"><p style="font-size:24px">加熱線材逐層堆疊，操作簡單、成本低，<b>最適合教育</b></p></div>
-      <div class="card pink center" style="padding:24px"><h3 style="font-size:34px">光固化</h3><img src="assets/resin-printer.png" style="height:260px;object-fit:contain;margin:8px auto;display:block" alt="光固化"><p style="font-size:24px">紫外線固化液態樹脂，細節精細但耗材與後處理複雜</p></div>
-      <div class="card yellow center" style="padding:24px"><h3 style="font-size:34px">耗材與限制</h3><img src="assets/filament.png" style="height:260px;object-fit:contain;margin:8px auto;display:block" alt="線材"><p style="font-size:24px">PLA／ABS 線材；速度較慢、易變形，<b>所以要抓寬工時</b></p></div>
+    <div class="g3" style="gap:28px">
+      <div class="card blue center" style="padding:32px"><h3>FDM（本課機台）</h3><img src="assets/fdm-printer.png" style="height:360px;object-fit:contain;margin:14px auto;display:block" alt="FDM"><p style="font-size:28px">加熱線材逐層堆疊，操作簡單、成本低，<b>最適合教育</b></p></div>
+      <div class="card pink center" style="padding:32px"><h3>光固化</h3><img src="assets/resin-printer.png" style="height:360px;object-fit:contain;margin:14px auto;display:block" alt="光固化"><p style="font-size:28px">紫外線固化液態樹脂，細節精細但耗材與後處理複雜</p></div>
+      <div class="card yellow center" style="padding:32px"><h3>耗材與限制</h3><img src="assets/filament.png" style="height:360px;object-fit:contain;margin:14px auto;display:block" alt="線材"><p style="font-size:28px">PLA／ABS 線材；速度較慢、易變形，<b>所以要抓寬工時</b></p></div>
     </div>
   </div>
-  <aside class="notes">整合原本「認識 3D 列印機」與「FDM 耗材」。記住 FDM 的限制：列印速度慢、細節普通，所以排課時一定要先看工時。</aside>
+  <aside class="notes">記住 FDM 的限制：列印速度慢、細節普通，所以排課時一定要先看工時。</aside>
 </section>
 
 <!-- 8 3D 列印原理影片 -->
 <section class="slide" data-title="3D 列印的原理" data-part="1" data-min="2">
   <h2>3D 列印的原理：<span class="hl">融化、堆疊</span></h2>
   <div class="body">
-    <div class="row" style="align-items:center;margin-top:6px">
-      <div class="f3"><video class="shot" src="assets/melt-stack.mp4" poster="assets/layers.jpg" controls playsinline preload="metadata" style="max-height:660px;background:#000"></video></div>
-      <div class="f2"><div class="card navy"><p style="font-size:48px;font-weight:900;line-height:1.45;color:#fff">線材加熱<span style="color:var(--yellow)">融化</span>，<br>像蓋積木一樣<br><span style="color:var(--yellow)">一層一層堆起來！</span></p></div></div>
+    <div class="row" style="align-items:center">
+      <div class="f3"><video class="shot" src="assets/melt-stack.mp4" poster="assets/layers.jpg" controls playsinline preload="metadata" style="max-height:700px;background:#000"></video></div>
+      <div class="f2"><div class="card navy" style="padding:48px"><p style="font-size:52px;font-weight:900;line-height:1.5;color:#fff">線材加熱<span style="color:var(--yellow)">融化</span>，<br>像蓋積木一樣<br><span style="color:var(--yellow)">一層一層堆起來！</span></p></div></div>
     </div>
   </div>
-  <aside class="notes">這支影片已內嵌在 assets/melt-stack.mp4，離線也能直接播放。後面「第一層沒黏好就要停機」就是這個原理。</aside>
+  <aside class="notes">這支影片已內嵌在 assets/melt-stack.mp4，離線也能直接播放。</aside>
 </section>
 
 <!-- 9 開箱與進退線 -->
 <section class="slide" data-title="開箱與進退線" data-part="1" data-min="5">
   <h2><span class="hl">開箱</span> 與 <span class="hl">進退線</span></h2>
   <div class="body">
-    <div class="row" style="margin-top:6px">
-      <div class="col f2" style="gap:18px">
-        <a href="https://www.youtube.com/watch?v=DcnJpM5DmAs" target="_blank" rel="noopener"><img class="shot" src="assets/unbox.jpg" style="height:370px" alt="開箱影片"></a>
-        <div class="card blue" style="padding:18px 26px;display:flex;justify-content:space-between;align-items:center"><p style="font-size:25px">對照機器、配件與耗材</p><a class="btn" style="font-size:23px;padding:8px 20px" href="https://www.youtube.com/watch?v=DcnJpM5DmAs" target="_blank" rel="noopener">▶ 開箱影片</a></div>
+    <div class="row">
+      <div class="col f2" style="gap:22px">
+        <a href="https://www.youtube.com/watch?v=DcnJpM5DmAs" target="_blank" rel="noopener"><img class="shot" src="assets/unbox.jpg" style="height:460px" alt="開箱影片"></a>
+        <div class="card blue" style="padding:24px 30px;display:flex;justify-content:space-between;align-items:center"><p style="font-size:28px">對照機器、配件與耗材</p><a class="btn" style="font-size:25px;padding:10px 24px" href="https://www.youtube.com/watch?v=DcnJpM5DmAs" target="_blank" rel="noopener">▶ 開箱影片</a></div>
       </div>
-      <div class="col f3" style="gap:18px">
-        <img class="shot" src="assets/filament-load.jpg" style="height:370px" alt="進退線動作">
-        <div class="row" style="gap:18px;align-items:center">
-          <div class="card yellow f1" style="padding:18px 24px"><p style="font-size:25px"><b>APP 入口：</b>裝置頁右上角<br>「安裝耗材」「退出耗材」</p></div>
-          <img class="shot f1" src="assets/app-device.png" style="height:175px;object-position:top" alt="APP 裝置頁">
+      <div class="col f3" style="gap:22px">
+        <img class="shot" src="assets/filament-load.jpg" style="height:420px" alt="進退線動作">
+        <div class="row" style="gap:20px;align-items:center">
+          <div class="card yellow f1" style="padding:24px 28px"><p style="font-size:28px"><b>APP 入口：</b>裝置頁右上角<br>「安裝耗材」「退出耗材」</p></div>
+          <img class="shot f1" src="assets/app-device.png" style="height:220px;object-position:top" alt="APP 裝置頁">
         </div>
       </div>
     </div>
   </div>
-  <aside class="notes">現場實機示範後，請每位老師親自做一次進線與退線。這是孩子第一次操作最容易卡關的地方。</aside>
+  <aside class="notes">現場實機示範後，請每位老師親自做一次進線與退線。</aside>
 </section>
 
 <!-- 10 一鍵列印流程 -->
 <section class="slide" data-title="體驗一鍵列印" data-part="1" data-min="4">
   <h2>體驗 <span class="hl">一鍵列印</span>　三步驟</h2>
   <div class="body">
-    <div class="g3" style="gap:24px;margin-top:6px">
-      <div class="card blue" style="padding:20px"><div class="step" style="margin:0 0 12px;font-size:27px"><div class="num" style="width:46px;height:46px;font-size:26px">1</div>選任一模型</div><img class="shot contain" src="assets/print-1.jpg" style="height:390px" alt="模型庫"></div>
-      <div class="card" style="padding:20px;border:5px solid #ff8c1a"><div class="step" style="margin:0 0 12px;font-size:27px"><div class="num" style="width:46px;height:46px;font-size:26px;background:#ff8c1a">2</div>點橘色「立即列印」</div><img class="shot contain" src="assets/print-2.jpg" style="height:390px" alt="模型頁"></div>
-      <div class="card pink" style="padding:20px"><div class="step" style="margin:0 0 12px;font-size:27px"><div class="num pk" style="width:46px;height:46px;font-size:26px">3</div>看時間與克數 → 列印</div><img class="shot contain" src="assets/print-3.jpg" style="height:390px" alt="列印確認"></div>
+    <div class="g3" style="gap:26px">
+      <div class="card blue" style="padding:24px"><div class="step" style="margin:0 0 14px;font-size:30px"><div class="num" style="width:50px;height:50px;font-size:28px">1</div>選任一模型</div><img class="shot contain" src="assets/print-1.jpg" style="height:450px" alt="模型庫"></div>
+      <div class="card" style="padding:24px;border:5px solid #ff8c1a"><div class="step" style="margin:0 0 14px;font-size:30px"><div class="num" style="width:50px;height:50px;font-size:28px;background:#ff8c1a">2</div>點橘色「立即列印」</div><img class="shot contain" src="assets/print-2.jpg" style="height:450px" alt="模型頁"></div>
+      <div class="card pink" style="padding:24px"><div class="step" style="margin:0 0 14px;font-size:30px"><div class="num pk" style="width:50px;height:50px;font-size:28px">3</div>看時間與克數 → 列印</div><img class="shot contain" src="assets/print-3.jpg" style="height:450px" alt="列印確認"></div>
     </div>
-    <div class="callout" style="font-size:28px">帶課重點：按「列印」前先看 <b>⏱ 列印時間</b> 與 <b>⚖ 使用克數</b>，才排得進當天進度。</div>
+    <div class="callout">按「列印」前先看 <b>列印時間</b> 與 <b>使用克數</b>，才排得進當天進度。</div>
   </div>
-  <aside class="notes">整合原兩頁一鍵列印。APP 模型庫每週會更新；提醒老師一定要帶孩子養成先看時間與克數的習慣。</aside>
+  <aside class="notes">APP 模型庫每週會更新；提醒老師帶孩子養成先看時間與克數的習慣。</aside>
 </section>
 
 <!-- 11 模型簡單調整 -->
 <section class="slide" data-title="模型設定：無底座與操作" data-part="1" data-min="3">
   <h2>模型的 <span class="hl">簡單調整</span></h2>
   <div class="body">
-    <div class="row" style="margin-top:6px;align-items:center">
-      <div class="col f2" style="gap:20px">
-        <div class="card blue"><div class="step" style="margin:0"><div class="num">1</div>點白色「列印設定」</div></div>
-        <div class="card"><h3>左側工具列</h3><p>移動、縮放、旋轉、複製</p></div>
-        <div class="card" style="border:6px solid var(--pink)"><h3>⚙ 右上角「設定」</h3><p>選擇<b>無底座</b>：列印更快，完成後<b>不用再拆底座</b></p></div>
+    <div class="row" style="align-items:center">
+      <div class="col f2" style="gap:26px">
+        <div class="card blue" style="padding:32px"><div class="step" style="margin:0;font-size:34px"><div class="num">1</div>點白色「列印設定」</div></div>
+        <div class="card" style="padding:34px"><h3>左側工具列</h3><p>移動、縮放、旋轉、複製</p></div>
+        <div class="card" style="padding:34px;border:6px solid var(--pink)"><h3>右上角「設定」</h3><p>選擇<b>無底座</b>：列印更快，完成後<b>不用再拆底座</b></p></div>
       </div>
       <div class="f3" style="position:relative"><img class="shot" src="assets/print-settings.jpg" alt="列印設定"><div class="ring"></div></div>
     </div>
   </div>
-  <aside class="notes">記得先按右上角的設定選「無底座」：列印比較快，也不用再拆底座。左側工具列可做移動、縮放、旋轉、複製。</aside>
+  <aside class="notes">記得先按右上角的設定選「無底座」：列印比較快，也不用再拆底座。</aside>
 </section>
 
 <!-- 12 15 款主題與實機自選模型 -->
 <section class="slide" data-title="15 款主題與實機練習" data-part="1" data-min="5">
   <h2>15 款主題 ＋ <span class="hl">自選模型實作</span></h2>
   <div class="body">
-    <div class="row" style="margin-top:6px;align-items:stretch">
-      <div class="f2"><img class="shot" src="assets/model-games.jpg" style="height:560px" alt="15款主題"></div>
-      <div class="col f2" style="gap:18px">
-        <div class="card pink" style="padding:22px 28px"><h3>DrawX 3D 塗鴉（重點！）</h3><p style="font-size:25px">畫筆、形狀、文字、<b>拍照／上傳圖片轉圖形</b>，Day 1 做立牌與卡榫小配件都用它！</p></div>
-        <div class="card blue" style="padding:22px 28px"><h3>CubeX 奇妙方塊</h3><p style="font-size:25px">方塊編輯、調色盤，訓練空間感。</p></div>
-        <div class="card yellow" style="padding:22px 28px;border:5px solid var(--pink)"><h3>🚀 實機練習（≤ 30 分鐘模型）</h3><p style="font-size:25px">自選小模型 → 試移動／縮放／旋轉／複製 → 選<b>無底座</b> → <b>開機→進退線→列印→觀察第一層</b></p></div>
+    <div class="row" style="align-items:stretch">
+      <div class="f2"><img class="shot" src="assets/model-games.jpg" style="height:640px" alt="15款主題"></div>
+      <div class="col f2" style="gap:24px;justify-content:space-between">
+        <div class="card pink" style="flex:1;display:flex;flex-direction:column;justify-content:center"><h3>DrawX 3D 塗鴉（重點）</h3><p>畫筆、形狀、文字、<b>拍照／上傳圖片轉圖形</b>，Day 1 做立牌與卡榫小配件都用它！</p></div>
+        <div class="card blue" style="flex:1;display:flex;flex-direction:column;justify-content:center"><h3>CubeX 奇妙方塊</h3><p>方塊編輯、調色盤，訓練空間感。</p></div>
+        <div class="card yellow" style="flex:1;border:5px solid var(--pink);display:flex;flex-direction:column;justify-content:center"><h3>實機練習（≤ 30 分鐘模型）</h3><p>自選小模型 → 移動／縮放／旋轉／複製 → 選<b>無底座</b> → <b>開機→進退線→列印→看第一層</b></p></div>
       </div>
     </div>
   </div>
-  <aside class="notes">整合原「15 款主題」「自選模型」「實機演練」。請老師自己從模型庫挑一個 30 分鐘內的模型走完整套流程，邊印邊進入下一段。</aside>
+  <aside class="notes">請老師自己從模型庫挑一個 30 分鐘內的模型走完整套流程，邊印邊進入下一段。</aside>
 </section>
 
-<!-- 13 常見障礙（可翻面互動卡） -->
-<section class="slide" data-title="常見障礙與排除（點擊翻卡）" data-part="1" data-min="4">
-  <h2>常見障礙 <span class="hl">點擊翻看解法</span></h2>
+<!-- 13 常見障礙（1/2）超大翻面卡 -->
+<section class="slide" data-title="常見障礙（1/2）點擊翻卡" data-part="1" data-min="3">
+  <h2>常見障礙 <span class="hl">1／2</span>　點擊翻看解法</h2>
   <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <div class="sub" style="margin:0;font-size:26px">點任一張問題卡可翻背面看處理方式，再點一次翻回　｜　🛑 運轉中異常由老師接手</div>
-      <button type="button" class="flip-btn" id="flipAllBtn">全部翻面</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="sub" style="margin:0;font-size:30px">點任一張卡片翻背面看處理方式　｜　運轉中異常由老師接手</div>
+      <button type="button" class="flip-btn" data-flip-all>全部翻面</button>
     </div>
-    <div class="flip-grid">
-      <!-- 1 圖一+圖二 調平 -->
+    <div class="flip-row">
       <div class="flip-card" data-accent="yl" tabindex="0">
         <div class="flip-inner">
           <div class="flip-face flip-front">
@@ -401,12 +398,11 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
           </div>
           <div class="flip-face flip-back">
             <div class="bh">① 第一層歪斜／不均<span>↻ 翻回</span></div>
-            <p style="font-size:32px;font-weight:900;color:#fff">需要進行「<b>校準／調平</b>」！</p>
-            <p style="margin-top:14px;color:#dbe5ff">這兩種現象都代表平台高度不平均。<br>→ 請看下一頁的<b>「校準／調平」影片</b>操作。</p>
+            <p style="font-size:44px;font-weight:900;color:#fff">需要進行「<b>校準／調平</b>」！</p>
+            <p style="margin-top:24px;font-size:32px;color:#dbe5ff">這兩種現象都代表平台高度不平均。<br>→ 請看後面<b>「校準／調平」影片</b>操作。</p>
           </div>
         </div>
       </div>
-      <!-- 2 中空缺料 -->
       <div class="flip-card" data-accent="bl" tabindex="0">
         <div class="flip-inner">
           <div class="flip-face flip-front">
@@ -418,50 +414,61 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
             <ul>
               <li>先看<b>線有沒有打結</b></li>
               <li>有打結 → <b>退料、解開結</b>再重新進料</li>
-              <li>沒打結 → <b>通噴頭</b>（見下一頁影片）</li>
+              <li>沒打結 → <b>通噴頭</b>（見後面影片）</li>
             </ul>
           </div>
         </div>
       </div>
-      <!-- 3 圖三 停機沒歸位 -->
+    </div>
+  </div>
+  <aside class="notes">讓老師先猜怎麼處理，再點卡片翻面揭曉。中空缺料圖為 AI 生成示意圖。</aside>
+</section>
+
+<!-- 14 常見障礙（2/2）超大翻面卡 -->
+<section class="slide" data-title="常見障礙（2/2）點擊翻卡" data-part="1" data-min="3">
+  <h2>常見障礙 <span class="hl">2／2</span>　點擊翻看解法</h2>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="sub" style="margin:0;font-size:30px">點任一張卡片翻背面看處理方式　｜　運轉中異常由老師接手</div>
+      <button type="button" class="flip-btn" data-flip-all>全部翻面</button>
+    </div>
+    <div class="flip-row">
       <div class="flip-card" data-accent="pk" tabindex="0">
         <div class="flip-inner">
           <div class="flip-face flip-front">
-            <div class="fh"><h3>③ 停機・噴頭沒歸位</h3><span class="flip-hint">↻ 點擊翻面</span></div>
+            <div class="fh"><h3>③ 停機・沒歸位</h3><span class="flip-hint">↻ 翻面</span></div>
             <div class="flip-imgs"><img src="assets/issue-stop-nohome.jpg" alt="停機沒歸位"></div>
           </div>
           <div class="flip-face flip-back">
-            <div class="bh">③ 停機・噴頭沒歸位<span>↻ 翻回</span></div>
+            <div class="bh">③ 停機・沒歸位<span>↻ 翻回</span></div>
             <ul>
-              <li>先看<b>平板上跳出什麼狀態碼</b></li>
+              <li>看<b>平板跳出什麼狀態碼</b></li>
               <li>嘗試<b>重開機</b></li>
-              <li>重開機後若可重印出料就沒事</li>
+              <li>重開後可重印出料就沒事</li>
             </ul>
           </div>
         </div>
       </div>
-      <!-- 4 圖四 停機有歸位 -->
       <div class="flip-card" data-accent="gr" tabindex="0">
         <div class="flip-inner">
           <div class="flip-face flip-front">
-            <div class="fh"><h3>④ 停機・噴頭有歸位</h3><span class="flip-hint">↻ 點擊翻面</span></div>
+            <div class="fh"><h3>④ 停機・有歸位</h3><span class="flip-hint">↻ 翻面</span></div>
             <div class="flip-imgs"><img src="assets/issue-stop-home.jpg" alt="停機有歸位"></div>
           </div>
           <div class="flip-face flip-back">
-            <div class="bh">④ 停機・噴頭有歸位<span>↻ 翻回</span></div>
+            <div class="bh">④ 停機・有歸位<span>↻ 翻回</span></div>
             <ul>
               <li>先看<b>線有沒有打結</b></li>
-              <li>有打結 → <b>退料、解開結</b>再重新進料</li>
-              <li>沒打結 → <b>通噴頭</b>（見下一頁影片）</li>
+              <li>有打結 → <b>退料、解開結</b></li>
+              <li>沒打結 → <b>通噴頭</b>（見下一頁）</li>
             </ul>
           </div>
         </div>
       </div>
-      <!-- 5 圖五 拉絲 -->
       <div class="flip-card" data-accent="wh" tabindex="0">
         <div class="flip-inner">
           <div class="flip-face flip-front">
-            <div class="fh"><h3>⑤ 成品出現拉絲</h3><span class="flip-hint">↻ 點擊翻面</span></div>
+            <div class="fh"><h3>⑤ 成品出現拉絲</h3><span class="flip-hint">↻ 翻面</span></div>
             <div class="flip-imgs"><img src="assets/issue-stringing.jpg" alt="成品拉絲"></div>
           </div>
           <div class="flip-face flip-back">
@@ -475,173 +482,149 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       </div>
     </div>
   </div>
-  <aside class="notes">現場教學時可以讓老師先猜每種狀況要怎麼處理，再點擊卡片翻面揭曉。中空缺料圖為 AI 生成示意圖。</aside>
+  <aside class="notes">停機沒歸位要看平板狀態碼；停機有歸位要檢查是否打結或堵塞；拉絲先分潮濕（通知總部）或空跑距離太長。</aside>
 </section>
 
-<!-- 14 故障排除教學影片（內嵌 YouTube） -->
+<!-- 15 故障排除教學影片（內嵌 YouTube） -->
 <section class="slide" data-title="故障排除教學影片" data-part="1" data-min="3">
   <h2>故障排除 <span class="hl">教學影片</span></h2>
   <div class="body">
-    <div class="g2" style="gap:30px;margin-top:6px">
-      <div class="card pink" style="padding:22px 26px">
-        <h3 style="font-size:32px;margin-bottom:12px">🔧 疏通噴嘴（通噴頭）</h3>
+    <div class="g2" style="gap:30px">
+      <div class="card pink" style="padding:26px 30px">
+        <h3 style="font-size:34px;margin-bottom:14px">疏通噴嘴（通噴頭）</h3>
         <iframe class="yt-frame" src="https://www.youtube.com/embed/g6IaPuzqIgQ?rel=0" title="疏通噴嘴教學" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         <a class="yt-link" href="https://www.youtube.com/watch?v=g6IaPuzqIgQ" target="_blank" rel="noopener">↗ 若無法播放，點此開啟 YouTube</a>
       </div>
-      <div class="card yellow" style="padding:22px 26px">
-        <h3 style="font-size:32px;margin-bottom:12px">⚖️ 校準／調平</h3>
+      <div class="card yellow" style="padding:26px 30px">
+        <h3 style="font-size:34px;margin-bottom:14px">校準／調平</h3>
         <iframe class="yt-frame" src="https://www.youtube.com/embed/-AcEbDX7U5c?rel=0" title="校準調平教學" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         <a class="yt-link" href="https://www.youtube.com/watch?v=-AcEbDX7U5c" target="_blank" rel="noopener">↗ 若無法播放，點此開啟 YouTube</a>
       </div>
     </div>
-    <div class="callout" style="margin-top:20px;font-size:27px"><b>快速口訣：</b>線打結 → <b>退料解開結</b>　｜　排線偏移 → <b>重新插入排線</b>　｜　線材潮濕 → <b>通知總部</b></div>
+    <div class="callout"><b>快速口訣：</b>線打結 → <b>退料解開結</b>　｜　排線偏移 → <b>重新插入排線</b>　｜　線材潮濕 → <b>通知總部</b></div>
   </div>
-  <aside class="notes">已直接內嵌兩支 YouTube 教學影片（需連網播放）。對應前一頁的翻面卡片：① 第一層不均看「校準／調平」，② 中空缺料與 ④ 停機有歸位沒打結時看「疏通噴嘴」。</aside>
+  <aside class="notes">對應前面兩頁的翻面卡片：① 第一層不均看「校準／調平」，② 中空缺料與 ④ 停機有歸位沒打結時看「疏通噴嘴」。</aside>
 </section>
 
-<!-- 15 Part 2 divider -->
-<section class="slide full" data-title="Part 2　帶課方法" data-part="2" data-min="0" style="background:linear-gradient(135deg,#ffe3ee,#fff4cc 60%,#e4edff)">
-  <div class="body" style="position:absolute;inset:0;height:auto">
+<!-- 16 Part 2 divider: 課程介紹 -->
+<section class="slide full" data-title="Part 2　課程介紹" data-part="2" data-min="0" style="background:linear-gradient(135deg,#ffe3ee,#fff4cc 60%,#e4edff)">
+  <div class="body" style="position:absolute;inset:0;display:block">
     <div style="position:absolute;left:140px;top:300px;width:1100px">
       <span class="chip p2" style="font-size:36px;padding:10px 34px">Part 2</span>
-      <h1 style="font-size:130px;font-weight:900;color:var(--navy);margin:30px 0">帶課方法</h1>
+      <h1 style="font-size:132px;font-weight:900;color:var(--navy);margin:30px 0">課程介紹</h1>
       <p style="font-size:48px;font-weight:700;color:var(--pink)">陪孩子把想法做成作品</p>
     </div>
     <img src="assets/nametag-v1v2.jpg" style="position:absolute;right:110px;top:200px;width:640px;border-radius:40px;box-shadow:0 20px 50px rgba(27,42,92,.25);transform:rotate(3deg)" alt="姓名牌">
   </div>
-  <aside class="notes">機器會用了，接下來進入帶課方法與 B 課表 3 日參考規劃。</aside>
+  <aside class="notes">接下來介紹課程中的角色分工、主線／支線任務，以及 B 課表 3 日參考規劃。</aside>
 </section>
 
-<!-- 16 Teacher 與 Mentor -->
-<section class="slide" data-title="Teacher 與 Mentor" data-part="2" data-min="6">
+<!-- 17 Teacher 與 Mentor（精簡版） -->
+<section class="slide" data-title="Teacher 與 Mentor" data-part="2" data-min="3">
   <h2><span class="hl">Teacher</span> 與 <span class="hl">Mentor</span></h2>
   <div class="body">
-    <table>
-      <tr><th style="width:16%">情境</th><th style="width:40%">Teacher　教共同技能</th><th>Mentor　引導創作決定</th></tr>
-      <tr><td>開始設計</td><td class="t">「我示範一次怎麼開孔。」</td><td class="m">「你想掛在哪裡？孔放哪裡方便？」</td></tr>
-      <tr><td>操作卡關</td><td class="t">「先選取這兩個物件。」</td><td class="m">「你做到哪一步？想先試哪個方法？」</td></tr>
-      <tr><td>第一版穿不過</td><td class="t">「我示範怎麼量孔和繩子。」</td><td class="m">「繩子卡在哪？你想改哪裡？」</td></tr>
-      <tr><td>準備完成</td><td class="t">「我們確認尺寸和列印時間。」</td><td class="m">「要請誰試用？你會怎麼測？」</td></tr>
-    </table>
-    <div class="callout"><b>切換時機：</b>共同操作先示範，設計和修改由孩子決定。</div>
-  </div>
-  <aside class="notes">同一位老師可以在兩種角色間切換。下一頁用「音樂盒小零件太鬆」這個情境，示範兩種帶法的差別。</aside>
-</section>
-
-<!-- 17 情境示範：Teacher vs Mentor -->
-<section class="slide" data-title="情境示範：Teacher 與 Mentor 帶法" data-part="2" data-min="4">
-  <h2>情境示範：<span class="hl">零件插進洞，太鬆了</span></h2>
-  <div class="body">
-    <div class="card yellow" style="margin-top:6px;padding:24px 36px;border:5px solid var(--yellow)">
-      <p style="font-size:32px"><b>📍 情境：</b>孩子把 DrawX 畫的小零件印出來，插進音樂盒的洞，結果<b>太鬆、一直掉下來</b>。</p>
-    </div>
-    <div class="g2" style="margin-top:26px">
-      <div class="card blue">
-        <span class="tag" style="background:var(--blue);color:#fff">Teacher　教共同技能</span>
-        <ul style="margin-top:18px">
-          <li>「我示範一次怎麼量洞和零件的寬度。」</li>
-          <li>「點左側『縮放』，可以一起或單邊調整。」</li>
-          <li>「改完一起確認尺寸和列印時間。」</li>
-        </ul>
+    <div class="g2" style="gap:34px;flex:1;max-height:520px">
+      <div class="card blue" style="padding:48px 46px;display:flex;flex-direction:column;justify-content:center">
+        <span class="tag" style="background:var(--blue);color:#fff;font-size:32px;padding:8px 24px;align-self:flex-start">Teacher 角色</span>
+        <h3 style="font-size:48px;margin-top:28px">教上課規則・教工具</h3>
+        <p style="font-size:34px;margin-top:16px">講解安全規範、班級制度、APP 與機台操作步驟時，清楚示範讓大家學會共同技能。</p>
       </div>
-      <div class="card pink">
-        <span class="tag" style="background:var(--pink);color:#fff">Mentor　引導創作決定</span>
-        <ul style="margin-top:18px">
-          <li>「是哪一邊鬆？你覺得大約差多少？」</li>
-          <li>「你想把零件加粗，還是多做一個卡榫？」</li>
-          <li>「第二版印出來，你打算怎麼測它穩不穩？」</li>
-        </ul>
+      <div class="card pink" style="padding:48px 46px;display:flex;flex-direction:column;justify-content:center">
+        <span class="tag" style="background:var(--pink);color:#fff;font-size:32px;padding:8px 24px;align-self:flex-start">Mentor 角色</span>
+        <h3 style="font-size:48px;margin-top:28px">引導創作發想</h3>
+        <p style="font-size:34px;margin-top:16px">陪孩子觀察問題、想點子、決定怎麼改、怎麼測，把創作決定還給孩子。</p>
       </div>
     </div>
-    <div class="callout"><b>重點：</b>同一位老師，先用 Teacher 給工具，再切換成 Mentor <b>把決定還給孩子</b>。</div>
+    <div class="callout" style="font-size:34px">同一位老師會隨時切換兩種角色：<b>規則與工具用 Teacher，創作與修改用 Mentor。</b></div>
   </div>
-  <aside class="notes">這個情境接續前面「MAKER 精神」的音樂盒零件例子。</aside>
+  <aside class="notes">簡單記法：教共同技能時當 Teacher，陪孩子決定作品時當 Mentor。</aside>
 </section>
 
 <!-- 18 主線與支線 -->
-<section class="slide" data-title="主線任務與支線任務" data-part="2" data-min="6">
+<section class="slide" data-title="主線任務與支線任務" data-part="2" data-min="5">
   <h2><span class="hl">主線</span>任務與<span class="hl">支線</span>任務</h2>
   <div class="body">
-    <div class="g2" style="margin-top:6px">
-      <div class="card blue"><span class="tag" style="background:var(--blue);color:#fff">主線</span><h3 style="margin-top:12px">這一梯要完成的作品</h3><ul><li>寵物小夜燈（A 課表）或 NFC 音樂盒（B 課表）</li><li>預留主題件的上機與組裝時間</li></ul></div>
-      <div class="card pink"><span class="tag" style="background:var(--pink);color:#fff">支線</span><h3 style="margin-top:12px">孩子自己規劃的作品</h3><ul><li><b>主線外時間</b>讓學生自行安排機器印什麼</li><li>老師引導發想用途、估工時，再確認送印</li></ul></div>
+    <div class="g2" style="gap:32px">
+      <div class="card blue" style="padding:38px 42px">
+        <span class="tag" style="background:var(--blue);color:#fff;font-size:28px">主線</span>
+        <h3 style="margin-top:16px">這一梯要完成的作品</h3>
+        <ul>
+          <li>寵物小夜燈（A 課表）或 NFC 音樂盒（B 課表）</li>
+          <li>務必預留主題件的上機與組裝時間</li>
+        </ul>
+      </div>
+      <div class="card pink" style="padding:38px 42px">
+        <span class="tag" style="background:var(--pink);color:#fff;font-size:28px">支線</span>
+        <h3 style="margin-top:16px">孩子自己規劃的作品</h3>
+        <ul>
+          <li><b>主線外時間</b>讓學生自行安排機器印什麼</li>
+          <li>老師引導發想用途、估工時，再確認送印</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card yellow" style="margin-top:28px;border:6px solid var(--pink);padding:30px 42px">
+      <p style="font-size:34px;line-height:1.5"><b>每個人心裡都要有自己的列印時間表！</b><br>老師必須非常清楚：<b>學生如果超時、未完成主線任務，後果會很嚴重。</b></p>
     </div>
     <div class="callout">主線能如期完成，才安排支線上機。<b>等待時可以先建模。</b></div>
-    <div class="card yellow" style="margin-top:20px;border:5px solid var(--pink)"><p style="font-size:32px"><b>⏰ 時間規劃，是導師最重要的事之一。</b>先看列印工時，倒排主線上機與組裝，才知道支線排不排得進。</p></div>
   </div>
-  <aside class="notes">強調：主線任務外的列印時間，可以讓學生自己決定要印什麼，導師負責引導他們設計自己的支線任務。</aside>
+  <aside class="notes">強調時間掌控：一旦主線來不及印完，最後一天組裝與家長接送都會受影響。</aside>
 </section>
 
-<!-- 19 B課表：NFC音樂盒零件總覽（圖卡精簡版） -->
-<section class="slide" data-title="B 課表：NFC 音樂盒零件總覽" data-part="b" data-min="4">
-  <h2>NFC 音樂盒 <span class="hl">v1.7 怎麼排印？</span></h2>
+<!-- 19 主線任務－B 課表（音樂盒）-->
+<section class="slide" data-title="主線任務－B 課表（音樂盒）" data-part="b" data-min="4">
+  <h2>主線任務－<span class="hl">B 課表（音樂盒）</span></h2>
   <div class="body">
-    <div class="g3" style="margin-top:6px">
-      <div class="card navy" style="padding:26px 28px">
-        <span class="tag" style="background:var(--yellow);color:var(--navy)">🌙 Day 1 過夜</span>
-        <h3 style="font-size:32px;margin-top:12px">固定大件（零帳號風險）</h3>
-        <div class="part-item"><span>🪵 木紋底座</span><span class="meta">4h40m · 75g</span></div>
-        <p style="font-size:23px;color:#dbe5ff;margin-top:16px">整合封底＋層板 3，第一晚開印最穩！<br>※ 每梯預印 <b>1–2 個備品</b></p>
+    <div class="row" style="align-items:center;gap:30px">
+      <div class="f3">
+        <table class="plan">
+          <tr><th style="width:22%">時段</th><th style="width:48%">該時間要完成的主線任務</th><th>預估工時／耗材</th></tr>
+          <tr><td>Day 1 白天</td><td>名字立牌、層板 1（午休）、DrawX 卡榫小配件</td><td>1h15m・18g<br><span style="font-size:22px;color:var(--mute)">（配件 ≈15m・3g）</span></td></tr>
+          <tr><td class="night">Day 1 晚上</td><td class="night">木紋底座（固定檔・預印備品 1–2 個）</td><td class="night">4h40m・75g</td></tr>
+          <tr><td>Day 2 白天</td><td>層板 2、上蓋（午休）、粉紅環・按鍵・固定座</td><td>3h55m・56g</td></tr>
+          <tr><td class="night">Day 2 晚上</td><td class="night">AI 公仔（Hyper3D 生成・先切片確認）</td><td class="night">約 3.5h*</td></tr>
+          <tr><td>Day 3 白天</td><td>驗收補救、彩繪、NFC／電子組裝與總測試</td><td>彈性補印／支線</td></tr>
+        </table>
       </div>
-      <div class="card yellow" style="padding:26px 28px">
-        <span class="tag" style="background:var(--blue);color:#fff">☀️ 白天＆午休</span>
-        <h3 style="font-size:32px;margin-top:12px">結構＋學生小配件</h3>
-        <div class="part-item"><span>⬆️ 上蓋 v1.7</span><span class="meta">2h · 30g</span></div>
-        <div class="part-item"><span>📋 層板 1 / 2</span><span class="meta">各 1h15m · 18/20g</span></div>
-        <div class="part-item"><span>✨ 粉紅環・按鍵・固定座</span><span class="meta">40m · 6g</span></div>
-        <div class="part-item"><span>🌙 飾品（DrawX 設計）</span><span class="meta">≈15m · 3g</span></div>
+      <div class="f2">
+        <img class="shot contain" src="assets/musicbox-overview.png" style="height:auto;max-height:560px;border-radius:28px" alt="NFC 音樂盒示意圖">
+        <p style="font-size:22px;color:var(--mute);margin-top:12px;text-align:center">預設顏色依現場線材為準　｜　*公仔請切片確認實際工時</p>
       </div>
-      <div class="card pink" style="padding:26px 28px">
-        <span class="tag" style="background:var(--pink);color:#fff">🌙 Day 2 過夜</span>
-        <h3 style="font-size:32px;margin-top:12px">AI 公仔（避開 Day 1 帳號）</h3>
-        <div class="part-item"><span>🐱 專屬公仔</span><span class="meta">≈3.5h*</span></div>
-        <p style="font-size:23px;color:var(--ink);margin-top:16px">Day 2 課堂用 Hyper3D 生成、切片後過夜印；失敗 Day 3 白天可補救或改用貓咪太空人備援。</p>
-      </div>
-    </div>
-    <div class="row" style="margin-top:22px;gap:24px">
-      <div class="statpill">白天結構＋小件<b>5h 25m</b></div>
-      <div class="statpill">全套總工時<b>約 13.5 小時</b></div>
-      <div class="statpill">預設耗材（色依現場）<b>152g ＋ 公仔</b></div>
     </div>
   </div>
-  <aside class="notes">精簡視覺版：原本 9 列長表改為三個時段群組卡片，讓老師一眼看懂「哪天晚上印什麼、白天印什麼」。*公仔時間需老師依實際模型切片確認。</aside>
+  <aside class="notes">移除內部版號與多餘圖示，直接使用官方音樂盒示意圖與清楚的 Day 1／Day 2／Day 3 白天晚上分工表。</aside>
 </section>
 
-<!-- 20 B課表：v1.7 設計重點與課前備忘 -->
-<section class="slide" data-title="B 課表：v1.7 設計重點與課前備忘" data-part="b" data-min="4">
-  <h2>v1.7 <span class="hl">設計重點與課前備忘</span></h2>
+<!-- 20 用 Gemini 生成音樂並匯入 -->
+<section class="slide" data-title="Gemini 創作音樂與匯入 NFC" data-part="b" data-min="4">
+  <h2>用 <span class="hl">Gemini</span> 創作音樂並匯入</h2>
   <div class="body">
-    <div class="g2" style="margin-top:4px;gap:28px">
-      <div class="card" style="padding:22px 26px">
-        <img class="shot contain" src="assets/musicbox-v17-lid.png" style="height:300px;border-radius:16px" alt="v1.7 上蓋移除月亮孔">
-        <h3 style="font-size:32px;margin-top:14px">Day 1 先學 DrawX・挖卡榫做配件</h3>
-        <p style="font-size:25px">v1.7 已填平月亮孔：在 <b>X-MAKER APP</b> 挖卡榫／洞，再用 <b>DrawX</b> 設計小配件（≈15 分／3 g）實測鬆緊。</p>
-      </div>
-      <div class="card" style="padding:22px 26px">
-        <img class="shot contain" src="assets/musicbox-cat-ref.jpg" style="height:300px;border-radius:16px" alt="貓咪太空人三款上色參考">
-        <h3 style="font-size:32px;margin-top:14px">Day 2 再做 Hyper3D 公仔</h3>
-        <p style="font-size:25px">避免 Day 1 卡帳號！初註冊送 5 點（10 次）。<b>⚠ 帳號可能有問題，老師務必提前確認</b>；備援可用貓咪太空人 STL。</p>
-      </div>
+    <div class="g3" style="gap:26px">
+      <div class="card blue" style="padding:36px 34px"><div class="num" style="margin-bottom:18px">1</div><h3>開啟對話模式</h3><p>打開 Gemini，進入一般對話介面。</p></div>
+      <div class="card pink" style="padding:36px 34px"><div class="num pk" style="margin-bottom:18px">2</div><h3>點「＋」選創作音樂</h3><p>點選輸入框旁的 <b>＋ 號</b>，選擇「<b>創作音樂</b>」。</p></div>
+      <div class="card yellow" style="padding:36px 34px"><div class="num yl" style="margin-bottom:18px">3</div><h3>輸入提示詞生成</h3><p>描述曲風、氣氛或樂器，生成喜歡的音樂。</p></div>
+      <div class="card" style="padding:36px 34px"><div class="num gr" style="margin-bottom:18px">4</div><h3>下載 MP3</h3><p>確認試聽沒問題後，將音樂下載成 <b>MP3 檔</b>。</p></div>
+      <div class="card blue" style="padding:36px 34px"><div class="num" style="margin-bottom:18px">5</div><h3>接線匯入資料夾</h3><p>接上音樂盒傳輸線，將 MP3 放入<b>對應的資料夾</b>。</p></div>
+      <div class="card navy" style="padding:36px 34px"><div class="num yl" style="margin-bottom:18px">6</div><h3>01 對 01 貼紙</h3><p style="color:#fff">檔名與 NFC 貼紙必須一一對應：<br><b style="color:var(--yellow)">01 號檔案 ⇄ 01 號貼紙</b></p></div>
     </div>
-    <div class="callout" style="margin-top:18px;font-size:27px"><b>三大備妥：</b>① 測好 Hyper3D 帳號　② 音樂創作改用 <b>Gemini</b>　③ 每梯<b>預印 1–2 個木紋底座備品</b></div>
+    <div class="callout">課前提醒：先確認現場網路與 Gemini 帳號都能正常使用「創作音樂」功能。</div>
   </div>
-  <aside class="notes">將 AI 公仔生成延至 Day 2，可以避開第一天學生註冊或登入卡關，讓第一天就能有完整的 DrawX 建模與立牌成就感。</aside>
+  <aside class="notes">帶學生把檔名編好並貼上對應編號，才能在組裝測試時快速確認哪張 NFC 貼紙播放哪一首歌。</aside>
 </section>
 
 <!-- 21 B課表 Day 1 -->
 <section class="slide" data-title="B 課表 Day 1（參考版）" data-part="b" data-min="4">
   <h2>B 課表 <span class="hl">Day 1</span>　<span style="font-size:38px;color:var(--mute)">參考版・彈性調整</span></h2>
   <div class="body">
-    <table class="mini">
-      <tr><th style="width:17%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
-      <tr><td>09:00–10:30</td><td>破冰、一對一訪談分群；<b>開場做「名字立牌」</b>放機器旁（最後可帶回家）</td><td class="hi">🪪 名字立牌（≤ 30m）</td></tr>
+    <table class="plan">
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
+      <tr><td>09:00–10:30</td><td>破冰、一對一訪談分群；<b>開場做「名字立牌」</b>放機器旁（最後可帶回家）</td><td class="hi">名字立牌（≤ 30m）</td></tr>
       <tr><td>10:30–11:30</td><td>認識機器、進退線、一鍵列印與無底座設定；MAKER 精神</td><td class="t">自由試印／支線引導</td></tr>
-      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">🍱 層板 1（1h15m・18g）</td></tr>
+      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">層板 1（1h15m・18g）</td></tr>
       <tr><td>13:30–14:10</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
       <tr><td>14:10–16:30</td><td><b>DrawX 設計與修改模型</b>：在音樂盒設計卡榫＋製作小配件；剩餘時間自主支線</td><td class="t">小配件／自主支線</td></tr>
-      <tr><td>16:30–17:00</td><td>確認底座檔案與線材（75 g），統一開印並檢查第一層後放學</td><td class="night">🌙 過夜：木紋底座（4h40m）</td></tr>
+      <tr><td>16:30–17:00</td><td>確認底座檔案與線材（75 g），統一開印並檢查第一層後放學</td><td class="night">過夜：木紋底座（4h40m）</td></tr>
     </table>
-    <div class="callout" style="font-size:27px"><b>為什麼改這樣？</b>第一天先學 DrawX 做立牌與配件；<b>固定底座放 Day 1 晚上印</b>，完全不受 AI 帳號影響！</div>
+    <div class="callout"><b>為什麼這樣排？</b>Day 1 先學 DrawX 做立牌與配件；<b>固定底座放 Day 1 晚上印</b>，不受 AI 帳號影響！</div>
   </div>
   <aside class="notes">注意：這份課表是「參考版」並非定案。主線外的時間都可以讓學生自己安排列印，老師引導他們設計支線任務。</aside>
 </section>
@@ -650,26 +633,26 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 <section class="slide" data-title="B 課表 Day 2（參考版）" data-part="b" data-min="4">
   <h2>B 課表 <span class="hl">Day 2</span>　<span style="font-size:38px;color:var(--mute)">參考版・彈性調整</span></h2>
   <div class="body">
-    <table class="mini">
-      <tr><th style="width:17%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
+    <table class="plan">
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動重點（非定案，依現場彈性）</th><th>3D 列印機排程</th></tr>
       <tr><td>09:00–11:30</td><td>驗收木紋底座（失敗先用備品／白天補印）；<b>Hyper3D 公仔生成</b>（預留帳號排除緩衝）</td><td class="t">層板 2（1h15m・20g）</td></tr>
-      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">🍱 上蓋 v1.7（2h・30g）</td></tr>
+      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">上蓋（2h・30g）</td></tr>
       <tr><td>13:30–14:10</td><td>團康（無人機＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
       <tr><td>14:10–16:30</td><td><b>上蓋卡榫與小配件鬆緊測試修改</b>；<b>Gemini 音樂創作</b>；自主支線任務</td><td class="t">粉紅環・按鍵・固定座＋配件</td></tr>
-      <tr><td>16:30–17:00</td><td>檢查所有學生公仔<b>切片、支撐與工時</b>，統一開印並看第一層</td><td class="night">🌙 過夜：AI 公仔（≈3.5h）</td></tr>
+      <tr><td>16:30–17:00</td><td>檢查所有學生公仔<b>切片、支撐與工時</b>，統一開印並看第一層</td><td class="night">過夜：AI 公仔（≈3.5h）</td></tr>
     </table>
-    <div class="callout" style="font-size:27px"><b>Day 2 關鍵：</b>帳號問題統一在早上處理完；<b>公仔切片確認沒問題</b>再過夜印！</div>
+    <div class="callout"><b>Day 2 關鍵：</b>帳號問題統一在早上處理完；<b>公仔切片確認沒問題</b>再過夜印！</div>
   </div>
-  <aside class="notes">將 Hyper3D AI 公仔課程放在第二天，即使第一天有帳號狀況也有充裕緩衝。主線外的空檔可讓學生自由設計支線作品。</aside>
+  <aside class="notes">Hyper3D 初註冊送 5 點（10 次），帳號可能有問題，老師務必提前確認；若失敗可改用貓咪太空人備援。</aside>
 </section>
 
 <!-- 23 B課表 Day 3 -->
 <section class="slide" data-title="B 課表 Day 3（參考版）" data-part="b" data-min="4">
   <h2>B 課表 <span class="hl">Day 3</span>　<span style="font-size:38px;color:var(--mute)">參考版・彈性調整</span></h2>
   <div class="body">
-    <div class="row" style="gap:26px">
-      <div class="f3">
-        <table class="mini">
+    <div class="row" style="gap:30px;flex:1;max-height:640px">
+      <div class="f3" style="display:flex;flex-direction:column;justify-content:center">
+        <table class="plan">
           <tr><th style="width:22%">時段</th><th>課程活動與列印安排</th></tr>
           <tr><td>09:00–11:30</td><td>驗收公仔（<b>失敗者白天補救 or 改用貓咪太空人</b>）；公仔彩繪＋<b>NFC／電子模組組裝</b></td></tr>
           <tr><td>11:30–13:30</td><td>午休（彈性補印 or 學生自主支線作品）</td></tr>
@@ -678,9 +661,9 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
           <tr><td>16:30–17:00</td><td>成果分享、帶著<b>音樂盒＋名字立牌＋支線作品</b>回家！</td></tr>
         </table>
       </div>
-      <div class="card navy f2" style="padding:26px 30px">
-        <h3 style="font-size:34px;margin-bottom:12px">✅ 導師必查清單</h3>
-        <ul style="font-size:24px;line-height:1.55">
+      <div class="card navy f2" style="padding:38px 38px;display:flex;flex-direction:column;justify-content:center">
+        <h3 style="font-size:40px;margin-bottom:20px">導師必查清單</h3>
+        <ul style="font-size:29px;line-height:1.7">
           <li>課前確認 Hyper3D 帳號與 5 點額度</li>
           <li>課前預印 <b>1–2 個木紋底座備品</b></li>
           <li>課前確認 <b>Gemini</b> 音樂創作順暢</li>
@@ -690,15 +673,15 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
       </div>
     </div>
   </div>
-  <aside class="notes">完整參考規劃也已同步更新至 Google 雲端硬碟「課程資訊」資料夾。實際執行時可依學生進度彈性前後微調。</aside>
+  <aside class="notes">完整參考規劃也已同步放在 Google 雲端硬碟「課程資訊」資料夾。實際執行時可依學生進度彈性前後微調。</aside>
 </section>
 
 <!-- 24 三群孩子 -->
 <section class="slide" data-title="三群孩子，三種起點" data-part="2" data-min="5">
   <h2>三群孩子，<span class="hl">三種起點</span></h2>
   <div class="body">
-    <table style="margin-top:-6px">
-      <tr><th style="width:14%">起點</th><th>開場任務</th><th>主線製作</th><th>主線確認後</th></tr>
+    <table>
+      <tr><th style="width:16%">起點</th><th>開場任務</th><th>主線製作</th><th>主線確認後</th></tr>
       <tr><td>家裡有機器<br>會操作</td><td class="t">用熟悉的方式做一個短示範</td><td class="t">先確認主題件尺寸，挑戰組裝配合</td><td class="t">提支線方案，自己估時、驗證</td></tr>
       <tr><td>家裡沒機器<br>上過營隊</td><td class="m">回想流程，完成一次加件或開孔</td><td class="m">依檢查表修改，同伴互查後送印</td><td class="m">改一個功能或做短件</td></tr>
       <tr><td>第一次接觸</td><td>助教陪做立牌與一個造型</td><td>用主題範本，逐步預覽、確認</td><td>選一項小改動，先做模型預覽</td></tr>
@@ -712,97 +695,64 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 <section class="slide" data-title="第一天的一對一訪談" data-part="2" data-min="4">
   <h2>第一天的 <span class="hl">一對一訪談</span></h2>
   <div class="body">
-    <div class="g3" style="margin-top:10px">
-      <div class="card blue"><div class="num" style="margin-bottom:14px">1</div><h3>你以前做過什麼？</h3><p>家裡有沒有機器？在哪裡用過？哪些步驟能自己做？</p></div>
-      <div class="card pink"><div class="num pk" style="margin-bottom:14px">2</div><h3>你這次最想學什麼？</h3><p>有沒有一個想做的東西？你想怎麼用它？</p></div>
-      <div class="card yellow"><div class="num yl" style="margin-bottom:14px">3</div><h3>你想帶什麼回去？</h3><p>記下作品或技能目標，再一起確認第一步。</p></div>
+    <div class="g3" style="flex:1;max-height:500px">
+      <div class="card blue" style="padding:44px 38px;display:flex;flex-direction:column;justify-content:center"><div class="num" style="margin-bottom:20px">1</div><h3 style="font-size:42px">你以前做過什麼？</h3><p style="font-size:32px">家裡有沒有機器？在哪裡用過？哪些步驟能自己做？</p></div>
+      <div class="card pink" style="padding:44px 38px;display:flex;flex-direction:column;justify-content:center"><div class="num pk" style="margin-bottom:20px">2</div><h3 style="font-size:42px">你這次最想學什麼？</h3><p style="font-size:32px">有沒有一個想做的東西？你想怎麼用它？</p></div>
+      <div class="card yellow" style="padding:44px 38px;display:flex;flex-direction:column;justify-content:center"><div class="num yl" style="margin-bottom:20px">3</div><h3 style="font-size:42px">你想帶什麼回去？</h3><p style="font-size:32px">記下作品或技能目標，再一起確認第一步。</p></div>
     </div>
     <div class="callout">每位孩子都聊到：<b>簡記經驗、想學、想帶走</b></div>
   </div>
   <aside class="notes">建議每人約 2 分鐘，主帶與助教在其他孩子做名字立牌時輪流進行。</aside>
 </section>
 
-<!-- 26 姓名牌／立牌的版本 -->
-<section class="slide" data-title="名字立牌的第一版與第二版" data-part="2" data-min="5">
-  <h2>名字立牌的 <span class="hl">第一版與第二版</span></h2>
-  <div class="body">
-    <div class="row" style="margin-top:6px">
-      <div class="col f2" style="gap:18px">
-        <div class="card blue"><div class="row" style="align-items:center;gap:20px"><div class="num">1</div><div><h3 style="margin-bottom:4px">把圖案做出來</h3><p style="font-size:27px">試塗鴉建模，也試拍照建模。</p></div></div></div>
-        <div class="card pink"><div class="row" style="align-items:center;gap:20px"><div class="num pk">2</div><div><h3 style="margin-bottom:4px">做成專屬立牌／吊牌</h3><p style="font-size:27px">放在機台旁代表「我的機器」，也能帶回家。</p></div></div></div>
-        <div class="card yellow"><div class="row" style="align-items:center;gap:20px"><div class="num yl">3</div><div><h3 style="margin-bottom:4px">用測試結果改一版</h3><p style="font-size:27px">指出哪裡站不穩或卡住，挑一個改法再試。</p></div></div></div>
-      </div>
-      <div class="f2"><img class="shot" src="assets/nametag-v1v2.jpg" style="height:620px" alt="兩版姓名牌"></div>
-    </div>
-  </div>
-  <aside class="notes">呼應 Day 1 開場的「名字立牌」任務：讓孩子從第一天就有專屬感與修改體驗。</aside>
-</section>
-
-<!-- 27 送印檢查 -->
+<!-- 26 送印檢查 -->
 <section class="slide" data-title="送印前後的檢查" data-part="2" data-min="5">
   <h2>送印前後的 <span class="hl">檢查</span></h2>
   <div class="body">
-    <div class="row" style="margin-top:6px;align-items:center">
-      <div class="col f3" style="gap:20px">
-        <div class="card blue"><h3>送印前</h3><p>確認機台與線材、尺寸、切片和工時。</p></div>
-        <div class="card yellow"><h3>開印後</h3><p>觀察第一層。<b>翹起或被拖走，就停機通報。</b></p></div>
-        <div class="card navy"><h3>🛑 安全界線</h3><p style="color:#fff">運轉中的機台與列印異常，<b style="color:var(--yellow)">由老師接手</b>。</p></div>
+    <div class="row" style="align-items:center">
+      <div class="col f3" style="gap:28px">
+        <div class="card blue" style="padding:38px 42px"><h3 style="font-size:44px">送印前</h3><p style="font-size:34px">確認機台與線材、尺寸、切片和工時。</p></div>
+        <div class="card yellow" style="padding:38px 42px"><h3 style="font-size:44px">開印後</h3><p style="font-size:34px">觀察第一層。<b>翹起或被拖走，就停機通報。</b></p></div>
+        <div class="card navy" style="padding:38px 42px"><h3 style="font-size:44px">安全界線</h3><p style="font-size:34px;color:#fff">運轉中的機台與列印異常，<b style="color:var(--yellow)">由老師接手</b>。</p></div>
       </div>
-      <div class="f2 center"><img src="assets/printer-hero.png" style="width:100%;max-width:520px" alt="X-MAKER JOY AI"></div>
+      <div class="f2 center"><img src="assets/printer-hero.png" style="width:100%;max-width:560px" alt="X-MAKER JOY AI"></div>
     </div>
   </div>
   <aside class="notes">使用 X-MAKER JOY AI 實機示範啟動、觀察第一層與停止操作。</aside>
 </section>
 
-<!-- 28 機台停了 -->
+<!-- 27 機台停了 -->
 <section class="slide" data-title="機台停了，工作坊怎麼繼續？" data-part="2" data-min="4">
   <h2>機台停了，<span class="hl">工作坊怎麼繼續？</span></h2>
   <div class="body">
-    <div class="g2" style="margin-top:20px">
-      <div class="card blue"><span class="tag" style="background:var(--blue);color:#fff">主帶</span><h3 style="margin-top:14px">維持共同進度</h3><p>請孩子試用樣品、改模或做挑戰單。</p></div>
-      <div class="card pink"><span class="tag" style="background:var(--pink);color:#fff">助教</span><h3 style="margin-top:14px">接手個別需求</h3><p>檢查檔案、重排機台、回報送印時段。</p></div>
+    <div class="g2" style="flex:1;max-height:500px;gap:34px">
+      <div class="card blue" style="padding:48px 44px;display:flex;flex-direction:column;justify-content:center"><span class="tag" style="background:var(--blue);color:#fff;font-size:30px;align-self:flex-start">主帶</span><h3 style="font-size:48px;margin-top:24px">維持共同進度</h3><p style="font-size:34px">請孩子試用樣品、改模或做挑戰單。</p></div>
+      <div class="card pink" style="padding:48px 44px;display:flex;flex-direction:column;justify-content:center"><span class="tag" style="background:var(--pink);color:#fff;font-size:30px;align-self:flex-start">助教</span><h3 style="font-size:48px;margin-top:24px">接手個別需求</h3><p style="font-size:34px">檢查檔案、重排機台、回報送印時段。</p></div>
     </div>
     <div class="callout">練習：「你想怎麼做？準備怎麼試？」</div>
   </div>
   <aside class="notes">機台出問題時不要讓全班停下來，等待時間拿來建模或設計支線。</aside>
 </section>
 
-<!-- 29 特殊狀況 -->
+<!-- 28 特殊狀況 -->
 <section class="slide" data-title="課堂特殊狀況處理" data-part="2" data-min="4">
   <h2>課堂 <span class="hl">特殊狀況</span> 怎麼處理</h2>
   <div class="body">
-    <table style="margin-top:-8px">
-      <tr><th style="width:30%">實際案例</th><th>解決方式</th></tr>
-      <tr><td>選線材顏色，如何分配</td><td class="t" style="font-size:26px">建立「公平」制度，例如回答問題、計分制</td></tr>
-      <tr><td>突發問題<br><span style="font-size:20px;font-weight:500">機器故障、APP 當機、材料缺少、流鼻血、掉牙齒</span></td><td class="t" style="font-size:26px">評估當下處理時間與可行性，盡量讓課程順利進行，也不要忽略單一學生</td></tr>
-      <tr><td>太愛講話、不聽課、玩平板</td><td class="t" style="font-size:26px">一開始就和學生建立好上課制度</td></tr>
-      <tr><td>沒興趣、覺得太簡單</td><td class="t" style="font-size:26px">有空時關心；從他喜歡的東西找到和課程的連結（不耽誤整體進度）</td></tr>
-      <tr><td>家長問到不確定的問題</td><td class="t" style="font-size:26px">請家長聯絡「打包勝利」官方 Line 客服</td></tr>
+    <table class="plan">
+      <tr><th style="width:32%">實際案例</th><th>解決方式</th></tr>
+      <tr><td>選線材顏色，如何分配</td><td class="t">建立「公平」制度，例如回答問題、計分制</td></tr>
+      <tr><td>突發問題<br><span style="font-size:21px;font-weight:500">機器故障、APP 當機、材料缺少、流鼻血、掉牙齒</span></td><td class="t">評估當下處理時間與可行性，盡量讓課程順利進行，也不要忽略單一學生</td></tr>
+      <tr><td>太愛講話、不聽課、玩平板</td><td class="t">一開始就和學生建立好上課制度</td></tr>
+      <tr><td>沒興趣、覺得太簡單</td><td class="t">有空時關心；從他喜歡的東西找到和課程的連結（不耽誤整體進度）</td></tr>
+      <tr><td>家長問到不確定的問題</td><td class="t">請家長聯絡「打包勝利」官方 Line 客服</td></tr>
     </table>
   </div>
   <aside class="notes">重點：先制度、後情境；不確定的問題請家長找官方客服。</aside>
 </section>
 
-<!-- 30 角色演練 -->
-<section class="slide" data-title="角色演練：繩子穿不過" data-part="2" data-min="4">
-  <h2>角色演練：<span class="hl">繩子穿不過</span></h2>
-  <div class="body">
-    <div class="row" style="margin-top:6px;align-items:center">
-      <div class="col f2" style="gap:20px">
-        <div class="card yellow"><div class="step"><div class="num yl">1</div>一人當孩子：「第一版繩子穿不過」</div></div>
-        <div class="card blue"><div class="step"><div class="num">2</div>一人當 Mentor：用提問引導孩子選改法</div></div>
-        <div class="card pink"><div class="step"><div class="num pk">3</div>再說明：要怎麼驗證？</div></div>
-        <div class="callout" style="margin-top:0">做完交換角色，再來一次。</div>
-      </div>
-      <div class="f2"><img class="shot" src="assets/nametag-hands.jpg" style="height:560px" alt="姓名牌試穿"></div>
-    </div>
-  </div>
-  <aside class="notes">沒有考核，目的是讓老師在安全環境裡練習提問。</aside>
-</section>
-
-<!-- 31 結語 -->
+<!-- 29 結語 -->
 <section class="slide full end" data-title="結語" data-part="2" data-min="2">
-  <div class="body" style="position:absolute;inset:0;height:auto">
+  <div class="body" style="position:absolute;inset:0;display:block">
     <span class="dot" style="left:1130px;top:90px;width:34px;height:34px;background:var(--yellow)"></span>
     <span class="dot" style="left:1860px;top:520px;width:26px;height:26px;background:var(--pink)"></span>
     <span class="dot" style="left:1130px;top:790px;width:40px;height:40px;background:var(--blue)"></span>
@@ -816,8 +766,8 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 
     <div class="take" style="left:110px;top:230px"><div class="num">1</div><div><b>MAKER 精神</b>　敢動手做、不怕失敗、看結果</div></div>
     <div class="take" style="left:110px;top:352px"><div class="num pk">2</div><div><b>機器與 APP 要先熟</b>　進退線、一鍵列印、無底座</div></div>
-    <div class="take" style="left:110px;top:474px"><div class="num yl">3</div><div><b>孩子決定創作</b>　Mentor 提供界線與支線引導</div></div>
-    <div class="take" style="left:110px;top:596px"><div class="num gr">4</div><div><b>時間規劃</b>　主線先排穩，AI 帳號提前測</div></div>
+    <div class="take" style="left:110px;top:474px"><div class="num yl">3</div><div><b>角色切換</b>　規則工具用 Teacher，發想用 Mentor</div></div>
+    <div class="take" style="left:110px;top:596px"><div class="num gr">4</div><div><b>時間表</b>　主線先排穩，AI 帳號提前測</div></div>
     <div class="take" style="left:110px;top:718px"><div class="num pk">5</div><div><b>安全第一</b>　運轉中的機台由老師接手</div></div>
 
     <div class="photo" style="left:1200px;top:70px;width:600px;height:400px;transform:rotate(3deg)"><img src="assets/training-class.jpg" alt=""></div>
@@ -844,7 +794,7 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 (function(){
   var stage=document.getElementById('stage');
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var partName={0:'師資培訓','m':'認識課程與 MAKER 精神','1':'Part 1 機台操作','2':'Part 2 帶課方法','b':'B 課表參考規劃'};
+  var partName={0:'師資培訓','m':'認識課程與 MAKER 精神','1':'Part 1 機台操作','2':'Part 2 課程介紹','b':'B 課表參考規劃'};
   var cum=[],total=0;
   slides.forEach(function(s,i){
     var m=parseFloat(s.dataset.min||0); cum.push(total); total+=m;
@@ -933,26 +883,26 @@ table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   var sx=null;
   addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
   addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(idx+(dx<0?1:-1));sx=null});
-  // Flip cards on Slide 13
-  var flipCards=[].slice.call(document.querySelectorAll('.flip-card'));
-  flipCards.forEach(function(c){
-    c.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('flipped');syncFlipBtn()});
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();c.classList.toggle('flipped');syncFlipBtn()}});
+  // Flip cards scoped per slide
+  [].forEach.call(document.querySelectorAll('.flip-card'),function(c){
+    c.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('flipped');syncFlipBtn(c.closest('.slide'))});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();c.classList.toggle('flipped');syncFlipBtn(c.closest('.slide'))}});
   });
-  var flipAllBtn=document.getElementById('flipAllBtn');
-  function syncFlipBtn(){
-    if(!flipAllBtn)return;
-    var allFlipped=flipCards.every(function(c){return c.classList.contains('flipped')});
-    flipAllBtn.textContent=allFlipped?'全部翻回':'全部翻面';
+  function syncFlipBtn(sl){
+    if(!sl)return;var btn=sl.querySelector('[data-flip-all]');if(!btn)return;
+    var cards=[].slice.call(sl.querySelectorAll('.flip-card'));
+    var allFlipped=cards.every(function(c){return c.classList.contains('flipped')});
+    btn.textContent=allFlipped?'全部翻回':'全部翻面';
   }
-  if(flipAllBtn){
-    flipAllBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      var allFlipped=flipCards.every(function(c){return c.classList.contains('flipped')});
-      flipCards.forEach(function(c){c.classList.toggle('flipped',!allFlipped)});
-      syncFlipBtn();
+  [].forEach.call(document.querySelectorAll('[data-flip-all]'),function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();var sl=btn.closest('.slide');
+      var cards=[].slice.call(sl.querySelectorAll('.flip-card'));
+      var allFlipped=cards.every(function(c){return c.classList.contains('flipped')});
+      cards.forEach(function(c){c.classList.toggle('flipped',!allFlipped)});
+      syncFlipBtn(sl);
     });
-  }
+  });
   addEventListener('click',function(e){if(e.target.closest('a,#outline,video,iframe,.flip-card,.flip-btn,button'))return;var x=e.clientX/innerWidth;if(x>.5)go(idx+1);else if(x<.15)go(idx-1)});
   setTimeout(function(){document.getElementById('help').style.opacity=0},6000);
   var h=parseInt(location.hash.slice(1));go(h>0?h-1:0);
