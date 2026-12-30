@@ -77,6 +77,7 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
 .cover h1 em{font-style:normal;color:var(--pink)}
 .cover h1 .b{color:var(--blue)}
 .cover .chip,.cover .pill,.cover .float,.cover p{font-family:"CoverSub","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.chip.pb{background:#12996a}
 .chip.pm{background:var(--yellow);color:var(--navy)}
 .pill{display:inline-block;font-size:32px;font-weight:800;padding:10px 26px;border-radius:99px;margin-right:12px;color:#fff}
 .pcard{position:absolute;width:290px;height:290px;border-radius:40px;border:8px solid #fff;box-shadow:0 16px 40px rgba(27,42,92,.25);background-image:url(assets/dm-1.webp);background-repeat:no-repeat;background-size:611px auto;animation:bob 5s ease-in-out infinite}
@@ -93,6 +94,13 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
 .photo{position:absolute;border:10px solid #fff;border-radius:22px;box-shadow:0 14px 36px rgba(27,42,92,.25);overflow:hidden;background:#fff}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .quote{position:absolute;left:110px;right:110px;top:850px;height:170px;border-radius:34px;background:linear-gradient(120deg,#1b2a5c,#2f4aa8);padding:30px 50px;box-shadow:0 14px 36px rgba(27,42,92,.3)}
+table.mini{border-spacing:0 7px}
+table.mini th{font-size:24px;padding:8px 18px}
+table.mini td{font-size:23px;padding:9px 18px;line-height:1.3}
+table.mini td.hi{background:#ffe3ee;font-weight:800;color:#b81f62}
+table.mini td.night{background:#1b2a5c;color:#ffc933;font-weight:800}
+table.mini td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
+.chip.p3{background:var(--blue-d)}
 /* HUD & overlay */
 #hud{position:fixed;right:16px;top:12px;z-index:50;background:rgba(14,22,48,.85);color:#fff;border-radius:14px;padding:8px 16px;font:700 20px/1.3 system-ui,sans-serif;display:none}
 #hud.on{display:block}
@@ -141,7 +149,7 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
     <div class="g3" style="height:560px">
       <div class="card yellow"><div class="num yl" style="margin-bottom:16px">1</div><h3>認識課程與<br>MAKER 精神</h3><ul style="margin-top:14px"><li>課程內容與課表</li><li>MAKER 精神貫穿全程</li><li>工作坊怎麼運作</li></ul></div>
       <div class="card blue"><div class="num" style="margin-bottom:16px">2</div><h3>機台與 APP<br>操作</h3><ul style="margin-top:14px"><li>APP、帳號、開箱、進退線</li><li>一鍵列印與列印設定</li><li>15 款主題與自選模型</li><li>常見問題排除</li></ul></div>
-      <div class="card pink"><div class="num pk" style="margin-bottom:16px">3</div><h3>帶課方法<br>（工作坊運作）</h3><ul style="margin-top:14px"><li>Teacher 與 Mentor</li><li>主線／支線任務、時間規劃</li><li>分群、訪談、送印檢查</li><li>課堂特殊狀況與角色演練</li></ul></div>
+      <div class="card pink"><div class="num pk" style="margin-bottom:16px">3</div><h3>帶課方法<br>（含 B 課表規劃）</h3><ul style="margin-top:14px"><li>Teacher 與 Mentor</li><li>主線／支線任務、時間規劃</li><li>B 課表 3 日列印排程</li><li>課堂特殊狀況與角色演練</li></ul></div>
     </div>
     <div class="callout">用 <b>MAKER 精神</b>貫穿三個部分：敢動手做、不怕失敗、看結果</div>
   </div>
@@ -160,7 +168,7 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
     </div>
     <div class="row" style="margin-top:30px">
       <div class="card f1"><h3><span class="tag" style="background:var(--blue);color:#fff">A 課表</span>2 天・寵物小夜燈</h3><p>3D 建模設計（塗鴉／拍照／AI 工具）、3D 列印與組裝、LED 燈具安裝與測試</p><p style="margin-top:10px;color:var(--mute);font-size:28px">01/21(四)–01/22(五)　01/28(四)–01/29(五)</p></div>
-      <div class="card f1"><h3><span class="tag" style="background:var(--pink);color:#fff">B 課表</span>3 天・NFC 音樂盒</h3><p>Suno AI 創作音樂、角色／外觀設計與列印、NFC 音樂模組 DIY、組裝與測試</p><p style="margin-top:10px;color:var(--mute);font-size:28px">01/25(一)–01/27(三)　02/01(一)–02/03(三)</p></div>
+      <div class="card f1"><h3><span class="tag" style="background:var(--pink);color:#fff">B 課表</span>3 天・NFC 音樂盒</h3><p>Gemini AI 創作音樂、Hyper3D 公仔生成與列印、NFC 音樂模組 DIY、組裝與測試</p><p style="margin-top:10px;color:var(--mute);font-size:28px">01/25(一)–01/27(三)　02/01(一)–02/03(三)</p></div>
     </div>
     <p style="margin-top:26px;font-size:30px;color:var(--mute);font-weight:600">📍 雙北・新竹・台中・台南・高雄　同步開課</p>
   </div>
@@ -195,7 +203,7 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
     <div class="g2" style="margin-top:10px">
       <div class="card blue"><div class="row" style="align-items:center;gap:20px"><div class="num">1</div><h3 style="margin:0">3D 列印機基礎操作</h3></div><p style="margin-top:12px">開機 → 進料／退料 → 取出模型 → 一鍵列印</p></div>
       <div class="card pink"><div class="row" style="align-items:center;gap:20px"><div class="num pk">2</div><h3 style="margin:0">3D 建模基礎操作</h3></div><p style="margin-top:12px">塗鴉／拍照建模、像素建模、模型修改、切片預覽</p></div>
-      <div class="card yellow"><div class="row" style="align-items:center;gap:20px"><div class="num yl">3</div><h3 style="margin:0">AI 軟體操作</h3></div><p style="margin-top:12px">Meshy AI（文字或圖片生成 3D）、TerraPrinter（地圖與建築）、Suno AI（音樂）</p></div>
+      <div class="card yellow"><div class="row" style="align-items:center;gap:20px"><div class="num yl">3</div><h3 style="margin:0">AI 軟體操作</h3></div><p style="margin-top:12px">Hyper3D（生成 3D 公仔）、Gemini（音樂創作）；其他如 Meshy AI、TerraPrinter 視主題選用</p></div>
       <div class="card"><div class="row" style="align-items:center;gap:20px"><div class="num" style="background:var(--green)">4</div><h3 style="margin:0">產品設計基礎觀念</h3></div><p style="margin-top:12px">實用　安全　美觀</p></div>
     </div>
     <div class="callout" style="font-size:36px">目標：孩子能說出「我會操作 3D 列印機，我想用它來實現想法！」</div>
@@ -579,7 +587,114 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
     <div class="callout">主線能如期完成，才安排支線上機。<b>等待時可以先建模。</b></div>
     <div class="card yellow" style="margin-top:22px;border:6px solid var(--pink)"><p style="font-size:34px"><b>⏰ 時間規劃，是導師最重要的事之一。</b>先看列印工時，倒排主線上機與組裝，才知道支線排不排得進。</p></div>
   </div>
-  <aside class="notes">主線作品依梯次選寵物小夜燈或 NFC 音樂盒。先用實測列印工時倒排主線上機與組裝。舉例：孩子學過吊牌開孔，想把同樣技巧用在耳機掛勾。讓他先說用途、尺寸和測試方式，再看能否排入。這也對應 DM 的「每日自由設計列印 1～2 件」。</aside>
+  <aside class="notes">主線作品依梯次選寵物小夜燈或 NFC 音樂盒。先用實測列印工時倒排主線上機與組裝。接下來 5 頁是 B 課表（3 日）NFC 音樂盒的完整零件清單與每日列印排程。</aside>
+</section>
+
+<!-- 28b B課表：NFC音樂盒零件清單 -->
+<section class="slide" data-title="B 課表：NFC 音樂盒零件與工時" data-part="b" data-min="5">
+  <h2>NFC 音樂盒 <span class="hl">v1.7 零件與工時</span></h2>
+  <div class="body">
+    <table class="mini" style="margin-top:-10px">
+      <tr><th style="width:7%">編號</th><th style="width:28%">零件（顏色為預設，依現場為準）</th><th style="width:9%">數量</th><th style="width:15%">預估時間</th><th style="width:11%">耗材</th><th>排程時段</th></tr>
+      <tr><td>01</td><td>木紋底座（整合封底＋層板 3）</td><td class="center">1</td><td>4 hr 40 min</td><td>75 g</td><td class="night">🌙 Day 2 晚上（預印備品 1–2 個）</td></tr>
+      <tr><td>02</td><td>粉紅環（Ø118×3 mm）</td><td class="center">1</td><td>15 min</td><td>3 g</td><td class="t">Day 2 下午（14:10 接力）</td></tr>
+      <tr><td>03</td><td>上蓋 v1.7（已移除月亮孔）</td><td class="center">1</td><td>2 hr</td><td>30 g</td><td class="noon">🍱 Day 2 午休跨時段</td></tr>
+      <tr><td>04</td><td>層板 1</td><td class="center">1</td><td>1 hr 15 min</td><td>18 g</td><td class="noon">🍱 Day 1 午休跨時段</td></tr>
+      <tr><td>05</td><td>層板 2</td><td class="center">1</td><td>1 hr 15 min</td><td>20 g</td><td class="t">Day 2 下午（14:10 開印）</td></tr>
+      <tr><td>06</td><td>按鍵（共）</td><td class="center">3</td><td>10 min</td><td>1 g</td><td class="t">Day 2 下午（合併小件）</td></tr>
+      <tr><td>07</td><td>固定座（共）</td><td class="center">3</td><td>15 min</td><td>2 g</td><td class="t">Day 2 下午（合併小件）</td></tr>
+      <tr><td>08</td><td>公仔（Hyper3D／貓咪太空人備援）</td><td class="center">1</td><td>約 3.5 hr*</td><td>視模型</td><td class="night">🌙 Day 1 晚上（失敗隔天補救）</td></tr>
+      <tr><td>09</td><td>飾品（如月亮，DrawX 設計）</td><td class="center">選配</td><td>約 15 min</td><td>3 g</td><td class="t">Day 2 下午（實測鬆緊）</td></tr>
+    </table>
+    <div class="callout" style="margin-top:14px;padding:14px 30px;font-size:28px">白天零件小計：<b>5 hr 25 min／77 g</b>　｜　全套總計：<b>約 13 hr 35 min／152 g＋公仔</b>　｜　*公仔請切片確認實際工時</div>
+  </div>
+  <aside class="notes">STL 檔案位置：我的雲端硬碟/Winwin/3D列印/2027冬職人班/冬令營音樂盒設計/00_最新版成品_v1.7。公仔列印時間因學生生成模型而異，務必切片確認。所有顏色為預設，實際線材顏色依現場為準。</aside>
+</section>
+
+<!-- 28c B課表：v1.7 設計重點與課前備忘 -->
+<section class="slide" data-title="B 課表：v1.7 設計重點與課前備忘" data-part="b" data-min="5">
+  <h2>v1.7 <span class="hl">設計重點與課前備忘</span></h2>
+  <div class="body">
+    <div class="g2" style="margin-top:4px;gap:28px">
+      <div class="card" style="padding:24px 28px">
+        <img class="shot contain" src="assets/musicbox-v17-lid.png" style="height:310px;border-radius:18px" alt="v1.7 上蓋移除月亮孔">
+        <h3 style="font-size:34px;margin-top:16px">上蓋挖孔＋DrawX 飾品</h3>
+        <p style="font-size:26px">v1.7 已填平兩個月亮孔：學生在 <b>X-MAKER APP</b> 自行挖洞，再用 <b>DrawX</b> 設計小飾品（約 15 分／3 g），插進洞裡體會鬆緊。</p>
+      </div>
+      <div class="card" style="padding:24px 28px">
+        <img class="shot contain" src="assets/musicbox-cat-ref.jpg" style="height:310px;border-radius:18px" alt="貓咪太空人三款上色參考">
+        <h3 style="font-size:34px;margin-top:16px">Hyper3D 公仔與備援策略</h3>
+        <p style="font-size:26px">學生用 <b>Hyper3D</b> 生成（初註冊送 5 點＝10 次）。<b>⚠ 帳號可能有問題，老師務必提前確認！</b>備援可使用貓咪太空人 STL。</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:20px;font-size:28px"><b>三大備妥：</b>① 提前測好 Hyper3D 帳號　② 音樂創作改用 <b>Gemini</b>　③ 每梯<b>預印 1–2 個木紋底座備品</b></div>
+  </div>
+  <aside class="notes">右側圖片為預設貓咪太空人（總高 72.2 mm）的三款壓克力麥克筆上色參考。若 Day 2 晚上木紋底座失敗超過備品數，Day 3 白天改用學生空閒機器補印。</aside>
+</section>
+
+<!-- 28d B課表 Day 1 -->
+<section class="slide" data-title="B 課表 Day 1：流程與列印排程" data-part="b" data-min="5">
+  <h2>B 課表 <span class="hl">Day 1</span>：認識機器・建模・公仔送印</h2>
+  <div class="body">
+    <table class="mini" style="margin-top:0">
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動與教學重點</th><th>3D 列印機排程</th></tr>
+      <tr><td>08:00–09:00</td><td>學員報到、助教帶進教室</td><td class="t">確認機台、線材、平板連線</td></tr>
+      <tr><td>09:00–11:30</td><td>破冰、一對一訪談分群；MAKER 精神；機器操作（進退線、一鍵列印、無底座）＋自選小模型</td><td class="t">自選小模型（≤ 30 min）</td></tr>
+      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">🍱 層板 1（1 hr 15 min，18 g）</td></tr>
+      <tr><td>13:30–14:10</td><td>團康（無人機挑戰＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
+      <tr><td>14:10–16:30</td><td>DrawX 建模練習＋用 <b>Hyper3D</b> 生成專屬公仔（確認點數與帳號）</td><td class="t">彈性印支線小件</td></tr>
+      <tr><td>16:30–17:00</td><td>檢查公仔<b>尺寸、切片、支撐、工時</b>，統一開印並確認第一層後收課</td><td class="night">🌙 過夜：公仔（約 3.5 hr）</td></tr>
+    </table>
+    <div class="callout" style="font-size:28px"><b>Day 1 關鍵：</b>午休善用機器印「層板 1」；放學前公仔必先切片確認工時，避免過大印不完。</div>
+  </div>
+  <aside class="notes">公仔安排在第一天晚上印的最大好處是：萬一失敗，第二天白天還有整天時間可以補救重印！</aside>
+</section>
+
+<!-- 28e B課表 Day 2 -->
+<section class="slide" data-title="B 課表 Day 2：流程與列印排程" data-part="b" data-min="5">
+  <h2>B 課表 <span class="hl">Day 2</span>：補救・挖孔・Gemini・底座送印</h2>
+  <div class="body">
+    <table class="mini" style="margin-top:0">
+      <tr><th style="width:18%">時段</th><th style="width:52%">課程活動與教學重點</th><th>3D 列印機排程</th></tr>
+      <tr><td>09:00–11:30</td><td>驗收公仔（<b>失敗者立即補救</b>）；教學 <b>上蓋 v1.7 挖孔</b>＋<b>DrawX 設計飾品</b>（體會鬆緊）</td><td class="hi">公仔補救件（視需要）</td></tr>
+      <tr><td>11:30–13:30</td><td>午餐／午休</td><td class="noon">🍱 上蓋 v1.7（2 hr，30 g）</td></tr>
+      <tr><td>13:30–14:10</td><td>團康（無人機挑戰＋機器人格鬥車）</td><td class="t">持續列印／完成收件</td></tr>
+      <tr><td>14:10–16:30</td><td>用 <b>Gemini</b> 創作音樂／公仔彩繪上色；主線穩定者可做支線</td><td class="t">層板 2（75m）＋粉紅環（15m）＋按鍵（10m）＋固定座（15m）＋飾品（15m）</td></tr>
+      <tr><td>16:30–17:00</td><td>檢查底座檔案與線材（75 g），統一開印並確認第一層後收課</td><td class="night">🌙 過夜：木紋底座（4 hr 40 min）</td></tr>
+    </table>
+    <div class="callout" style="font-size:28px"><b>Day 2 關鍵：</b>下午零件合計 <b>2 hr 10 min</b>，務必 <b>14:10 準時接力開印</b>，確保 16:30 前騰出機台印底座！</div>
+  </div>
+  <aside class="notes">Day 2 是時間最緊的一天：層板 2（75 分）加粉紅環、按鍵、固定座、學生飾品（共 55 分）＝ 130 分鐘，扣掉換線取件剛剛好接 16:30 印木紋底座。建議提醒學生提早整理檔案。</aside>
+</section>
+
+<!-- 28f B課表 Day 3 -->
+<section class="slide" data-title="B 課表 Day 3：組裝測試與導師檢核" data-part="b" data-min="5">
+  <h2>B 課表 <span class="hl">Day 3</span>：組裝測試・分享・導師檢核</h2>
+  <div class="body">
+    <div class="row" style="gap:28px;margin-top:0">
+      <div class="f3">
+        <table class="mini">
+          <tr><th style="width:22%">時段</th><th>課程活動與列印安排</th></tr>
+          <tr><td>09:00–11:30</td><td>驗收木紋底座（<b>壞掉先用備品，不足則白天補印</b>）；飾品鬆緊修改；公仔上色與 <b>NFC／電子組裝</b></td></tr>
+          <tr><td>11:30–13:30</td><td>午休（彈性補印失敗件 or 支線作品）</td></tr>
+          <tr><td>13:30–14:10</td><td>團康（無人機挑戰＋機器人格鬥車）</td></tr>
+          <tr><td>14:10–16:30</td><td>總測試（旋轉、按鍵、喇叭、燈效、NFC 換歌）＋支線列印</td></tr>
+          <tr><td>16:30–17:00</td><td>成果分享與展示、機台清潔與點收</td></tr>
+        </table>
+      </div>
+      <div class="card navy f2" style="padding:26px 32px">
+        <h3 style="font-size:36px;margin-bottom:14px">✅ 導師必查清單</h3>
+        <ul style="font-size:25px;line-height:1.55">
+          <li>課前確認 Hyper3D 帳號與 5 點額度</li>
+          <li>課前備妥 <b>1–2 個木紋底座備品</b></li>
+          <li>課前確認 <b>Gemini</b> 音樂創作順暢</li>
+          <li>Day 1/2 放學前必確認過夜件<b>第一層</b></li>
+          <li>確認底座線材餘量（單台需 <b>75 g</b>）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">完整課程資訊與檢核表已整理成 Google 文件，存放在「我的雲端硬碟/Winwin/3D列印/2027冬職人班/課程資訊」，老師開課前可直接打開對照。</aside>
 </section>
 
 <!-- 29 三群孩子 -->
@@ -733,7 +848,7 @@ td.t{background:var(--blue-l)} td.m{background:var(--pink-l)}
 (function(){
   var stage=document.getElementById('stage');
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var partName={0:'師資培訓','m':'認識課程與 MAKER 精神','1':'Part 1 機台操作','2':'Part 2 帶課方法'};
+  var partName={0:'師資培訓','m':'認識課程與 MAKER 精神','1':'Part 1 機台操作','2':'Part 2 帶課方法','b':'B 課表 3 日實戰規劃'};
   var cum=[],total=0;
   slides.forEach(function(s,i){
     var m=parseFloat(s.dataset.min||0); cum.push(total); total+=m;
