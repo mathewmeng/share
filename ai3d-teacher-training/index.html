@@ -106,29 +106,33 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 .notes{display:none}
 /* cover */
 .cover{background:linear-gradient(135deg,#e9f0ff 0%,#fff4cc 55%,#ffe3ee 100%)}
-.cover h1{font-family:"CoverEn","CoverTitle","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:138px;line-height:1.14;font-weight:900;color:var(--navy);letter-spacing:.03em;text-shadow:0 7px 0 rgba(255,255,255,.95),0 16px 32px rgba(27,42,92,.14)}
+.cover{background:linear-gradient(125deg,#eaf1ff 0%,#fffaf0 38%,#fff3cf 68%,#ffe6f0 100%);background-size:200% 200%;animation:aurora 14s ease-in-out infinite}
+@keyframes aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cover h1{font-family:"CoverEn","CoverTitle","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:132px;line-height:1.12;font-weight:900;color:var(--navy);letter-spacing:.03em;text-shadow:0 6px 0 rgba(255,255,255,.95)}
 .cover h1 em{font-style:normal;color:var(--pink)}
 .cover h1 .b{color:var(--blue)}
-.cover .chip,.cover .pill,.cover .float,.cover p,.cover .qr-label{font-family:"CoverSub","Noto Sans TC","Microsoft JhengHei",sans-serif}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-@keyframes driftA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.08)}}
-@keyframes driftB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,18px) scale(.94)}}
-@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85) rotate(0deg)}50%{opacity:1;transform:scale(1.18) rotate(18deg)}}
-@keyframes haloPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.07);opacity:.9}}
-@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.hero-ring{position:absolute;right:110px;top:125px;width:710px;height:710px;border-radius:50%;background:conic-gradient(from 0deg,rgba(47,107,255,.22),rgba(239,79,143,.22),rgba(255,201,51,.28),rgba(47,107,255,.22));animation:spinSlow 18s linear infinite}
-.hero-halo{position:absolute;right:125px;top:140px;width:680px;height:680px;border-radius:50%;border:6px dashed rgba(47,107,255,.28);animation:haloPulse 4s ease-in-out infinite}
-.hero-circle{position:absolute;right:145px;top:160px;width:640px;height:640px;border-radius:50%;background:#fff;box-shadow:0 24px 64px rgba(27,42,92,.18);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-circle img{width:590px;animation:bob 4.8s ease-in-out infinite}
-.qr-card{display:flex;align-items:center;gap:24px;margin-top:46px;background:rgba(255,255,255,.92);border-radius:28px;padding:18px 28px 18px 18px;width:fit-content;box-shadow:0 12px 32px rgba(27,42,92,.14);border:4px solid rgba(47,107,255,.16);animation:haloPulse 4.5s ease-in-out infinite;transform-origin:left center}
-.qr-card img{width:148px;height:148px;border-radius:14px;display:block}
-.qr-label{font-size:30px;font-weight:800;color:var(--navy);line-height:1.35}
-.qr-label small{display:block;font-size:21px;color:var(--mute);font-weight:600;margin-top:4px;font-family:system-ui,sans-serif}
-.driftA{animation:driftA 7s ease-in-out infinite}
-.driftB{animation:driftB 8s ease-in-out infinite}
-.twink{animation:twinkle 3.2s ease-in-out infinite}
-.mini-cover{background:linear-gradient(135deg,#e4edff 0%,#fff4cc 52%,#ffe3ee 100%)}
-.mc-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 18px 46px rgba(27,42,92,.16);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cover .chip,.cover p,.cover .qr-meta{font-family:"CoverSub","Noto Sans TC","Microsoft JhengHei",sans-serif}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes bokehA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,-28px) scale(1.12)}}
+@keyframes bokehB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-28px,24px) scale(.92)}}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.bokeh{position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none}
+.bokeh.a{animation:bokehA 11s ease-in-out infinite}
+.bokeh.b{animation:bokehB 13s ease-in-out infinite}
+.twink{animation:twinkle 3.4s ease-in-out infinite}
+.qr-row{display:flex;gap:48px;margin-top:46px;align-items:stretch}
+.qr-box{display:flex;align-items:center;gap:22px;background:#fff;border-radius:26px;padding:18px 26px 18px 18px;box-shadow:0 12px 32px rgba(27,42,92,.11);border:4px solid #d5e0fa}
+.qr-box.wifi{border-color:#9bd8be}
+.qr-box img{width:176px;height:176px;border-radius:12px;display:block;flex:none}
+.qr-meta{font-size:28px;font-weight:800;color:var(--navy);line-height:1.4;white-space:nowrap}
+.qr-meta .tag-s{display:inline-block;font-size:19px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--blue-l);color:var(--blue-d);margin-bottom:8px}
+.qr-box.wifi .qr-meta .tag-s{background:#e3f6ed;color:#127350}
+.qr-meta small{display:block;font-size:21px;color:var(--ink);font-weight:700;margin-top:4px;font-family:system-ui,sans-serif}
+.hero-printer{position:absolute;right:85px;top:155px;width:620px;filter:drop-shadow(0 30px 44px rgba(27,42,92,.16))}
+.team-seamless{width:100%;max-width:1520px;height:560px;object-fit:contain;object-position:center bottom;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 88%,transparent 100%);mask-composite:intersect}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;width:780px;height:640px}
+.bento-card{border-radius:30px;padding:28px 30px;box-shadow:0 14px 36px rgba(27,42,92,.13);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.mini-cover{background:linear-gradient(125deg,#eaf1ff 0%,#fffaf0 42%,#fff2cf 72%,#ffe4f0 100%);background-size:200% 200%;animation:aurora 16s ease-in-out infinite}
 .chip.pa{background:var(--blue)}
 .dot{position:absolute;border-radius:50%}
 .spark{position:absolute;font-size:64px;color:var(--yellow)}
@@ -169,41 +173,69 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 <!-- 1 封面 -->
 <section class="slide full cover" data-title="封面" data-part="0" data-min="1">
   <div class="body" style="position:absolute;inset:0;display:block">
-    <span class="dot driftA" style="left:60px;top:60px;width:44px;height:44px;background:var(--blue);opacity:.18"></span>
-    <span class="dot driftB" style="left:980px;top:110px;width:54px;height:54px;background:var(--yellow)"></span>
-    <span class="dot driftA" style="left:1810px;top:110px;width:38px;height:38px;background:var(--pink);opacity:.8"></span>
-    <span class="dot driftB" style="left:940px;top:880px;width:64px;height:64px;background:var(--blue);opacity:.35"></span>
-    <span class="dot driftA" style="left:1760px;top:840px;width:48px;height:48px;background:var(--yellow);opacity:.85"></span>
-    <span class="spark twink" style="left:1020px;top:370px">✦</span>
-    <span class="spark twink" style="left:1800px;top:430px;color:var(--pink);font-size:52px;animation-delay:1.1s">✦</span>
-    <span class="spark twink" style="left:1120px;top:820px;color:var(--blue);font-size:44px;animation-delay:2s">✦</span>
+    <div class="bokeh a" style="left:820px;top:-60px;width:480px;height:480px;background:rgba(255,201,51,.36)"></div>
+    <div class="bokeh b" style="left:1180px;top:480px;width:520px;height:520px;background:rgba(47,107,255,.18)"></div>
+    <div class="bokeh a" style="left:1400px;top:60px;width:420px;height:420px;background:rgba(239,79,143,.18);animation-delay:2s"></div>
+    <span class="spark twink" style="left:1080px;top:240px;font-size:48px">✦</span>
+    <span class="spark twink" style="left:1760px;top:210px;color:var(--pink);font-size:44px;animation-delay:1.2s">✦</span>
+    <span class="spark twink" style="left:1130px;top:810px;color:var(--blue);font-size:42px;animation-delay:2.1s">✦</span>
 
-    <div style="position:absolute;left:120px;top:165px;width:960px">
+    <div style="position:absolute;left:110px;top:150px;width:1100px">
       <span class="chip" style="font-size:32px;padding:10px 30px;background:var(--navy)">WINWIN打包勝利</span>
-      <h1 style="margin-top:40px"><span class="b">3D</span>列印課程<br><em>師資培訓</em></h1>
-      <p style="font-size:38px;font-weight:700;color:var(--mute);margin-top:26px">X-MAKER JOY AI 操作 × 課程介紹</p>
-      <div class="qr-card">
-        <img src="assets/qr-slides.png" alt="簡報 QR Code">
-        <div class="qr-label">掃描開啟簡報<small>soulmeng.com/share/ai3d-teacher-training</small></div>
+      <h1 style="margin-top:36px"><span class="b">3D</span>列印課程<br><em>師資培訓</em></h1>
+      <p style="font-size:36px;font-weight:700;color:var(--mute);margin-top:20px">X-MAKER JOY AI 操作 × 課程介紹</p>
+      <div class="qr-row">
+        <div class="qr-box">
+          <img src="assets/qr-slides.png" alt="簡報 QR Code">
+          <div class="qr-meta">
+            <span class="tag-s">簡報網址</span>
+            <div>掃描開啟簡報</div>
+            <small>soulmeng.com/share/<br>ai3d-teacher-training</small>
+          </div>
+        </div>
+        <div class="qr-box wifi">
+          <img src="assets/qr-wifi.png" alt="Wi-Fi QR Code">
+          <div class="qr-meta">
+            <span class="tag-s">現場 Wi-Fi</span>
+            <div>掃描直接連線</div>
+            <small>帳號：<b>FMI</b><br>密碼：<b>FMIuser1</b></small>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="hero-ring"></div>
-    <div class="hero-halo"></div>
-    <div class="hero-circle"><img src="assets/printer-hero.png" alt="X-MAKER JOY AI"></div>
+    <img class="hero-printer" src="assets/printer-hero.png" alt="X-MAKER JOY AI">
   </div>
-  <aside class="notes">歡迎大家！手機掃描封面左下角 QR code 可以同步瀏覽這份簡報。Part 1 專注熟悉 X-MAKER JOY AI 機台操作；Part 2 介紹 AI＋3D 列印小職人課程與 A／B 課表。</aside>
+  <aside class="notes">歡迎大家！左下角藍色框掃描開啟簡報，綠色框掃描連接現場 Wi-Fi（帳號 FMI／密碼 FMIuser1）。</aside>
 </section>
 
-<!-- 2 3D 列印師資團隊 -->
+<!-- 2 粉絲專頁按讚（場地感謝） -->
+<section class="slide" data-title="感謝場地・粉絲專頁按讚" data-part="0" data-min="1">
+  <h2>歡迎幫 <span class="hl">粉絲專頁</span> 按個讚</h2>
+  <div class="body">
+    <div class="row" style="align-items:center;gap:48px;justify-content:center">
+      <div class="card blue f3" style="padding:48px 52px;display:flex;flex-direction:column;justify-content:center">
+        <span class="tag" style="background:var(--navy);color:#fff;font-size:28px;align-self:flex-start;padding:7px 22px">場地支持</span>
+        <h3 style="font-size:48px;margin-top:24px">感謝 FMI JAPAN 提供場地！</h3>
+        <p style="font-size:34px;margin-top:16px;color:var(--ink)">請大家掃描右側 QR Code，或直接點擊下方按鈕，幫粉絲專頁按個讚支持一下。</p>
+        <a class="btn" style="margin-top:34px;align-self:flex-start;font-size:32px;padding:16px 36px;background:var(--blue);box-shadow:0 8px 20px rgba(47,107,255,.32)" href="https://www.facebook.com/share/1DFmJ1nNNu/?mibextid=wwXIfr" target="_blank" rel="noopener">前往粉絲專頁按讚 →</a>
+      </div>
+      <div class="card f2 center" style="padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <img src="assets/qr-fb.png" style="width:390px;height:390px;object-fit:contain;border-radius:18px" alt="FMI JAPAN 粉絲專頁 QR Code">
+        <p style="font-size:26px;font-weight:800;color:var(--navy);margin-top:18px">掃描前往 Facebook 粉專</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">開始前請大家幫場地方 FMI JAPAN 的 Facebook 粉絲專頁按讚！可以直接點擊畫面上的藍色按鈕或掃描右側 QR Code。</aside>
+</section>
+
+<!-- 3 3D 列印師資團隊（無框融入背景） -->
 <section class="slide" data-title="3D 列印師資團隊" data-part="0" data-min="2">
   <h2>3D 列印 <span class="hl">師資團隊</span></h2>
   <div class="body">
-    <div style="display:flex;flex-direction:column;gap:24px;align-items:center">
-      <div class="card" style="padding:12px;width:100%;max-width:1360px;background:#fff">
-        <img src="assets/team-photo-bright.jpg" style="width:100%;height:520px;object-fit:cover;object-position:center 22%;border-radius:20px;display:block" alt="3D 列印師資團隊">
-      </div>
-      <div class="g3" style="width:100%;max-width:1360px;gap:24px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-18px">
+      <img class="team-seamless" src="assets/team-photo-cream.jpg" alt="3D 列印師資團隊">
+      <div class="g3" style="width:100%;max-width:1360px;gap:28px;margin-top:-8px;position:relative;z-index:2">
         <div class="card blue center" style="padding:20px 24px">
           <p style="font-size:30px;font-weight:900;color:var(--navy)">李承威｜<span style="color:var(--blue)">威威老師</span></p>
           <p style="font-size:23px;color:var(--mute);margin-top:4px;font-weight:700">3D 技術顧問 × 課程講師</p>
@@ -508,29 +540,43 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <aside class="notes">機台出問題時不要讓全班停下來，等待時間拿來建模或設計支線。</aside>
 </section>
 
-<!-- 16 Part 2 divider: 課程介紹（小封面） -->
+<!-- 17 Part 2 divider: 課程介紹（Bento 小封面） -->
 <section class="slide full mini-cover" data-title="Part 2　職人班課程介紹" data-part="2" data-min="0">
-  <div class="body" style="position:absolute;inset:0;display:block">
-    <span class="dot driftA" style="left:80px;top:90px;width:46px;height:46px;background:var(--pink);opacity:.25"></span>
-    <span class="dot driftB" style="left:960px;top:140px;width:40px;height:40px;background:var(--yellow)"></span>
-    <span class="dot driftA" style="left:1760px;top:820px;width:54px;height:54px;background:var(--blue);opacity:.25"></span>
-    <span class="spark twink" style="left:1020px;top:360px">✦</span>
-    <span class="spark twink" style="left:1750px;top:160px;color:var(--pink);font-size:50px;animation-delay:1s">✦</span>
-
-    <div style="position:absolute;left:130px;top:270px;width:960px">
-      <span class="chip p2" style="font-size:34px;padding:10px 34px">Part 2｜課程介紹</span>
-      <h1 style="font-size:112px;font-weight:900;color:var(--navy);margin:32px 0 24px;line-height:1.16">AI＋3D 列印<br><span style="color:var(--blue)">小職人</span></h1>
-      <p style="font-size:40px;font-weight:700;color:var(--mute);line-height:1.5">A 課表・寵物小夜燈（2 天）<br>B 課表・NFC 音樂盒（3 天）</p>
+  <div class="body" style="position:absolute;inset:0;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:80px 100px">
+    <div style="width:820px;position:relative;z-index:2">
+      <span class="chip p2" style="font-size:32px;padding:10px 32px">Part 2｜課程介紹</span>
+      <h1 style="font-size:110px;font-weight:900;color:var(--navy);margin:30px 0 22px;line-height:1.15">AI＋3D 列印<br><span style="color:var(--blue)">小職人</span></h1>
+      <p style="font-size:36px;font-weight:700;color:var(--mute);line-height:1.55">從認識 MAKER 精神、角色切換，<br>到 A／B 課表實戰與排印節奏</p>
+      <div style="margin-top:34px;display:flex;gap:16px">
+        <span class="tag" style="background:var(--blue);color:#fff;font-size:26px;padding:8px 22px">A 課表 2 天</span>
+        <span class="tag" style="background:var(--pink);color:#fff;font-size:26px;padding:8px 22px">B 課表 3 天</span>
+      </div>
     </div>
-
-    <div class="mc-orb" style="right:140px;top:170px;width:520px;height:520px;border:10px solid #fff">
-      <img src="assets/musicbox-overview.png" style="width:100%;height:100%;object-fit:cover" alt="NFC 音樂盒">
-    </div>
-    <div class="mc-orb" style="right:470px;top:560px;width:300px;height:300px;border:8px solid #fff;animation:bob 5s ease-in-out infinite">
-      <img src="assets/printer-hero.png" style="width:270px" alt="X-MAKER JOY AI">
+    <div class="bento">
+      <div class="bento-card" style="background:var(--blue-l);border:4px solid #c4d7ff">
+        <span class="tag" style="background:var(--blue);color:#fff;align-self:flex-start">A 課表</span>
+        <div>
+          <h3 style="font-size:40px;color:var(--navy);margin:0">寵物小夜燈</h3>
+          <p style="font-size:24px;color:var(--mute);margin-top:6px;font-weight:700">2 天・建模組裝・LED 點燈</p>
+        </div>
+      </div>
+      <div class="bento-card" style="padding:0;background:#fff;border:5px solid #fff">
+        <img src="assets/musicbox-overview.png" style="width:100%;height:100%;object-fit:cover" alt="NFC 音樂盒">
+      </div>
+      <div class="bento-card" style="background:var(--navy);color:#fff">
+        <span class="tag" style="background:var(--yellow);color:var(--navy);align-self:flex-start">AI 工具</span>
+        <div>
+          <h3 style="font-size:36px;color:#fff;margin:0">Gemini 音樂<br>Hyper3D 公仔</h3>
+          <p style="font-size:22px;color:#dbe5ff;margin-top:8px">結合 NFC 貼紙與專屬角色</p>
+        </div>
+      </div>
+      <div class="bento-card" style="background:#fff;align-items:center;justify-content:center;padding:18px;border:4px solid var(--pink-l)">
+        <img src="assets/printer-hero.png" style="height:220px;object-fit:contain" alt="X-MAKER JOY AI">
+        <p style="font-size:22px;font-weight:800;color:var(--navy);margin-top:6px">一人一台專屬列印機</p>
+      </div>
     </div>
   </div>
-  <aside class="notes">第二部分進入「AI＋3D 列印小職人」營隊課程介紹，包含 A 課表（2 天寵物小夜燈）與 B 課表（3 天 NFC 音樂盒）。</aside>
+  <aside class="notes">第二部分進入「AI＋3D 列印小職人」營隊課程介紹，涵蓋 A 課表（2 天寵物小夜燈）與 B 課表（3 天 NFC 音樂盒）。</aside>
 </section>
 
 <section class="slide" data-title="課程一覽與一日作息" data-part="2" data-min="2">
