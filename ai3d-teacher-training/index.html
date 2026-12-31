@@ -106,30 +106,44 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 .notes{display:none}
 /* cover */
 .cover{background:linear-gradient(135deg,#e9f0ff 0%,#fff4cc 55%,#ffe3ee 100%)}
-.cover{background:linear-gradient(125deg,#eaf1ff 0%,#fffaf0 38%,#fff3cf 68%,#ffe6f0 100%);background-size:200% 200%;animation:aurora 14s ease-in-out infinite}
+.cover{background:linear-gradient(125deg,#e9f0ff 0%,#fffaf0 38%,#fff3cf 68%,#ffe6f0 100%);background-size:200% 200%;animation:aurora 14s ease-in-out infinite;font-family:"CoverSub","Noto Sans TC",sans-serif}
+.cover *:not(h1):not(h1 *){font-family:"CoverSub","Noto Sans TC",sans-serif}
 @keyframes aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.cover h1{font-family:"CoverEn","CoverTitle","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:132px;line-height:1.12;font-weight:900;color:var(--navy);letter-spacing:.03em;text-shadow:0 6px 0 rgba(255,255,255,.95)}
+.cover h1{font-family:"CoverEn","CoverTitle","Noto Sans TC",sans-serif;font-size:132px;line-height:1.1;font-weight:900;color:var(--navy);letter-spacing:.03em;text-shadow:0 6px 0 rgba(255,255,255,.95)}
 .cover h1 em{font-style:normal;color:var(--pink)}
 .cover h1 .b{color:var(--blue)}
-.cover .chip,.cover p,.cover .qr-meta{font-family:"CoverSub","Noto Sans TC","Microsoft JhengHei",sans-serif}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes bokehA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,-28px) scale(1.12)}}
 @keyframes bokehB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-28px,24px) scale(.92)}}
 @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes liveDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.live-pill{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.9);color:var(--navy);font-size:25px;font-weight:800;padding:10px 26px;border-radius:99px;box-shadow:0 8px 20px rgba(27,42,92,.09)}
+.live-pill i{width:14px;height:14px;border-radius:50%;background:#18a96b;display:inline-block;animation:liveDot 1.8s ease-in-out infinite}
 .bokeh{position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none}
 .bokeh.a{animation:bokehA 11s ease-in-out infinite}
 .bokeh.b{animation:bokehB 13s ease-in-out infinite}
 .twink{animation:twinkle 3.4s ease-in-out infinite}
-.qr-row{display:flex;gap:48px;margin-top:46px;align-items:stretch}
-.qr-box{display:flex;align-items:center;gap:22px;background:#fff;border-radius:26px;padding:18px 26px 18px 18px;box-shadow:0 12px 32px rgba(27,42,92,.11);border:4px solid #d5e0fa}
-.qr-box.wifi{border-color:#9bd8be}
-.qr-box img{width:176px;height:176px;border-radius:12px;display:block;flex:none}
-.qr-meta{font-size:28px;font-weight:800;color:var(--navy);line-height:1.4;white-space:nowrap}
-.qr-meta .tag-s{display:inline-block;font-size:19px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--blue-l);color:var(--blue-d);margin-bottom:8px}
+.qr-row{display:flex;gap:52px;margin-top:38px;align-items:stretch}
+.qr-box{display:flex;align-items:center;gap:24px;background:#fff;border-radius:28px;padding:18px 28px 18px 18px;box-shadow:0 14px 36px rgba(27,42,92,.12);border:5px solid #cbd9fa}
+.qr-box.wifi{border-color:#8ed4b7}
+.qr-box img{width:210px;height:210px;border-radius:12px;display:block;flex:none}
+.qr-meta{font-size:29px;font-weight:700;color:var(--navy);line-height:1.42;white-space:nowrap}
+.qr-meta .tag-s{display:inline-block;font-size:20px;font-weight:700;padding:4px 14px;border-radius:99px;background:var(--blue-l);color:var(--blue-d);margin-bottom:10px}
 .qr-box.wifi .qr-meta .tag-s{background:#e3f6ed;color:#127350}
-.qr-meta small{display:block;font-size:21px;color:var(--ink);font-weight:700;margin-top:4px;font-family:system-ui,sans-serif}
-.hero-printer{position:absolute;right:85px;top:155px;width:620px;filter:drop-shadow(0 30px 44px rgba(27,42,92,.16))}
-.team-seamless{width:100%;max-width:1520px;height:560px;object-fit:contain;object-position:center bottom;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 88%,transparent 100%);mask-composite:intersect}
+.qr-meta small{display:block;font-size:23px;color:var(--ink);font-weight:700;margin-top:6px}
+.qr-meta .short-url{display:inline-block;font-size:25px;font-weight:700;color:var(--blue-d);background:var(--blue-l);padding:4px 14px;border-radius:10px;margin-top:8px}
+.lobby-stage{position:absolute;right:70px;top:145px;width:620px;height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lobby-printer{width:540px;filter:drop-shadow(0 28px 42px rgba(27,42,92,.18));position:relative;z-index:2}
+.lobby-chips{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px;position:relative;z-index:3}
+.lobby-chip{font-size:24px;font-weight:700;padding:10px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(27,42,92,.10);background:#fff;color:var(--navy)}
+.lobby-chip.bl{background:var(--blue-l);color:var(--blue-d)}
+.lobby-chip.pk{background:var(--pink-l);color:#b81f62}
+.lobby-chip.yl{background:var(--yellow-l);color:#8c5a00}
+.lobby-bar{position:absolute;left:90px;right:90px;bottom:48px;height:86px;border-radius:26px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 42px;box-shadow:0 14px 36px rgba(27,42,92,.22);font-size:26px}
+.lobby-bar .step-i{display:flex;align-items:center;gap:12px}
+.lobby-bar .step-i b{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.lobby-bar .sep{color:rgba(255,255,255,.35);font-size:24px}
+.team-seamless{width:100%;max-width:1680px;height:665px;object-fit:contain;object-position:center bottom;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 4%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 4%,#000 92%,transparent 100%);mask-composite:intersect}
 .bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;width:780px;height:640px}
 .bento-card{border-radius:30px;padding:28px 30px;box-shadow:0 14px 36px rgba(27,42,92,.13);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
 .mini-cover{background:linear-gradient(125deg,#eaf1ff 0%,#fffaf0 42%,#fff2cf 72%,#ffe4f0 100%);background-size:200% 200%;animation:aurora 16s ease-in-out infinite}
@@ -170,27 +184,31 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
 <div id="stage">
 
 <!-- 1 封面 -->
-<!-- 1 封面 -->
+<!-- 1 封面（開場等候頁） -->
 <section class="slide full cover" data-title="封面" data-part="0" data-min="1">
   <div class="body" style="position:absolute;inset:0;display:block">
-    <div class="bokeh a" style="left:820px;top:-60px;width:480px;height:480px;background:rgba(255,201,51,.36)"></div>
-    <div class="bokeh b" style="left:1180px;top:480px;width:520px;height:520px;background:rgba(47,107,255,.18)"></div>
-    <div class="bokeh a" style="left:1400px;top:60px;width:420px;height:420px;background:rgba(239,79,143,.18);animation-delay:2s"></div>
-    <span class="spark twink" style="left:1080px;top:240px;font-size:48px">✦</span>
-    <span class="spark twink" style="left:1760px;top:210px;color:var(--pink);font-size:44px;animation-delay:1.2s">✦</span>
-    <span class="spark twink" style="left:1130px;top:810px;color:var(--blue);font-size:42px;animation-delay:2.1s">✦</span>
+    <div class="bokeh a" style="left:820px;top:-60px;width:520px;height:520px;background:rgba(255,201,51,.38)"></div>
+    <div class="bokeh b" style="left:1160px;top:440px;width:540px;height:540px;background:rgba(47,107,255,.18)"></div>
+    <div class="bokeh a" style="left:1380px;top:40px;width:440px;height:440px;background:rgba(239,79,143,.18);animation-delay:2s"></div>
+    <span class="spark twink" style="left:1140px;top:210px;font-size:48px">✦</span>
+    <span class="spark twink" style="left:1790px;top:190px;color:var(--pink);font-size:44px;animation-delay:1.2s">✦</span>
+    <span class="spark twink" style="left:1170px;top:760px;color:var(--blue);font-size:40px;animation-delay:2.1s">✦</span>
 
-    <div style="position:absolute;left:110px;top:150px;width:1100px">
-      <span class="chip" style="font-size:32px;padding:10px 30px;background:var(--navy)">WINWIN打包勝利</span>
-      <h1 style="margin-top:36px"><span class="b">3D</span>列印課程<br><em>師資培訓</em></h1>
-      <p style="font-size:36px;font-weight:700;color:var(--mute);margin-top:20px">X-MAKER JOY AI 操作 × 課程介紹</p>
+    <div style="position:absolute;left:90px;right:90px;top:52px;display:flex;justify-content:space-between;align-items:center">
+      <span class="chip" style="font-size:30px;padding:10px 30px;background:var(--navy)">WINWIN打包勝利</span>
+      <span class="live-pill"><i></i>2027 冬令營｜開場準備中</span>
+    </div>
+
+    <div style="position:absolute;left:90px;top:175px;width:1130px">
+      <h1><span class="b">3D</span>列印課程<br><em>師資培訓</em></h1>
+      <p style="font-size:36px;color:var(--mute);margin-top:20px">X-MAKER JOY AI 操作 × 課程介紹</p>
       <div class="qr-row">
         <div class="qr-box">
           <img src="assets/qr-slides.png" alt="簡報 QR Code">
           <div class="qr-meta">
             <span class="tag-s">簡報網址</span>
             <div>掃描開啟簡報</div>
-            <small>soulmeng.com/share/<br>ai3d-teacher-training</small>
+            <span class="short-url">is.gd/ineSdg</span>
           </div>
         </div>
         <div class="qr-box wifi">
@@ -198,15 +216,31 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
           <div class="qr-meta">
             <span class="tag-s">現場 Wi-Fi</span>
             <div>掃描直接連線</div>
-            <small>帳號：<b>FMI</b><br>密碼：<b>FMIuser1</b></small>
+            <small>帳號：FMI<br>密碼：FMIuser1</small>
           </div>
         </div>
       </div>
     </div>
 
-    <img class="hero-printer" src="assets/printer-hero.png" alt="X-MAKER JOY AI">
+    <div class="lobby-stage">
+      <img class="lobby-printer" src="assets/printer-hero.png" alt="X-MAKER JOY AI">
+      <div class="lobby-chips">
+        <span class="lobby-chip bl">一人一台實機</span>
+        <span class="lobby-chip pk">列印 × 排除實作</span>
+        <span class="lobby-chip yl">A／B 課表介紹</span>
+      </div>
+    </div>
+
+    <div class="lobby-bar">
+      <span style="color:var(--yellow)">歡迎老師先準備 →</span>
+      <span class="step-i"><b>1</b>連 Wi-Fi（FMI）</span>
+      <span class="sep">|</span>
+      <span class="step-i"><b>2</b>掃簡報（is.gd/ineSdg）</span>
+      <span class="sep">|</span>
+      <span class="step-i"><b>3</b>下載 XMAKERHD APP</span>
+    </div>
   </div>
-  <aside class="notes">歡迎大家！左下角藍色框掃描開啟簡報，綠色框掃描連接現場 Wi-Fi（帳號 FMI／密碼 FMIuser1）。</aside>
+  <aside class="notes">歡迎大家！左下角藍色框掃描開啟簡報（is.gd/ineSdg），綠色框掃描連接現場 Wi-Fi（帳號 FMI／密碼 FMIuser1）。</aside>
 </section>
 
 <!-- 2 粉絲專頁按讚（場地感謝） -->
@@ -229,24 +263,24 @@ table.plan td.noon{background:#fff4cc;font-weight:800;color:var(--navy)}
   <aside class="notes">開始前請大家幫場地方 FMI JAPAN 的 Facebook 粉絲專頁按讚！可以直接點擊畫面上的藍色按鈕或掃描右側 QR Code。</aside>
 </section>
 
-<!-- 3 3D 列印師資團隊（無框融入背景） -->
+<!-- 3 3D 列印師資團隊（無框融入背景＋3D列印道具） -->
 <section class="slide" data-title="3D 列印師資團隊" data-part="0" data-min="2">
   <h2>3D 列印 <span class="hl">師資團隊</span></h2>
-  <div class="body">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:-18px">
+  <div class="body" style="justify-content:flex-end">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0">
       <img class="team-seamless" src="assets/team-photo-cream.jpg" alt="3D 列印師資團隊">
-      <div class="g3" style="width:100%;max-width:1360px;gap:28px;margin-top:-8px;position:relative;z-index:2">
-        <div class="card blue center" style="padding:20px 24px">
-          <p style="font-size:30px;font-weight:900;color:var(--navy)">李承威｜<span style="color:var(--blue)">威威老師</span></p>
-          <p style="font-size:23px;color:var(--mute);margin-top:4px;font-weight:700">3D 技術顧問 × 課程講師</p>
+      <div class="g3" style="width:100%;max-width:1440px;gap:30px;margin-top:-42px;position:relative;z-index:2">
+        <div class="card blue center" style="padding:20px 26px">
+          <p style="font-size:31px;font-weight:900;color:var(--navy)">李承威｜<span style="color:var(--blue)">威威老師</span></p>
+          <p style="font-size:24px;color:var(--mute);margin-top:4px;font-weight:700">3D 技術顧問 × 課程講師</p>
         </div>
-        <div class="card pink center" style="padding:20px 24px">
-          <p style="font-size:30px;font-weight:900;color:var(--navy)">謝尚桓｜<span style="color:var(--pink)">阿弟老師</span></p>
-          <p style="font-size:23px;color:var(--mute);margin-top:4px;font-weight:700">營隊統籌 × 3D 列印統籌</p>
+        <div class="card pink center" style="padding:20px 26px">
+          <p style="font-size:31px;font-weight:900;color:var(--navy)">謝尚桓｜<span style="color:var(--pink)">阿弟老師</span></p>
+          <p style="font-size:24px;color:var(--mute);margin-top:4px;font-weight:700">營隊統籌 × 3D 列印統籌</p>
         </div>
-        <div class="card yellow center" style="padding:20px 24px">
-          <p style="font-size:30px;font-weight:900;color:var(--navy)">孟繁瑋｜<span style="color:#a86b00">馬修老師</span></p>
-          <p style="font-size:23px;color:var(--mute);margin-top:4px;font-weight:700">STEAM 創客教學設計師 × 課程講師</p>
+        <div class="card yellow center" style="padding:20px 26px">
+          <p style="font-size:31px;font-weight:900;color:var(--navy)">孟繁瑋｜<span style="color:#a86b00">馬修老師</span></p>
+          <p style="font-size:24px;color:var(--mute);margin-top:4px;font-weight:700">STEAM 創客教學設計師 × 課程講師</p>
         </div>
       </div>
     </div>
