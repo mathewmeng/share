@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>AI＋3D 列印師資培訓｜實境考核</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #2f6bff;
+    --blue-d: #1a3fa8;
+    --blue-l: #e4edff;
+    --navy: #1b2a5c;
+    --pink: #ef4f8f;
+    --pink-l: #ffe3ee;
+    --yellow: #ffc933;
+    --yellow-l: #fff4cc;
+    --green: #2bb673;
+    --green-l: #e2f8ed;
+    --cream: #fffaf0;
+    --card: #ffffff;
+    --ink: #25304f;
+    --mute: #6b7694;
+    --border: #e6ebf5;
+    --shadow: 0 14px 36px rgba(27, 42, 92, 0.08);
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::before {
+    width: 340px; height: 340px;
+    top: -120px; right: -100px;
+    background: radial-gradient(circle, rgba(255, 201, 51, 0.28) 0%, rgba(255, 201, 51, 0) 70%);
+  }
+  body::after {
+    width: 360px; height: 360px;
+    bottom: -140px; left: -120px;
+    background: radial-gradient(circle, rgba(239, 79, 143, 0.18) 0%, rgba(239, 79, 143, 0) 70%);
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 250, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(27, 42, 92, 0.08);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand img {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+  .brand-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(27, 42, 92, 0.2);
+  }
+  .brand-title {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .deck-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--blue-l);
+    color: var(--blue-d);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(47, 107, 255, 0.18);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .deck-link:hover {
+    background: #d5e4ff;
+    transform: translateY(-1px);
+  }
+  .progress-pill {
+    display: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .progress-pill.show { display: inline-flex; }
+
+  /* Container */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 18px 64px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s, opacity 0.15s;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(47, 107, 255, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-d); }
+  .btn-pink {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(239, 79, 143, 0.25);
+  }
+  .btn-pink:hover:not(:disabled) { background: #d63c7b; }
+  .btn-ghost {
+    background: #f2f5fb;
+    color: var(--navy);
+  }
+  .btn-ghost:hover:not(:disabled) { background: #e5ebf7; }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid #d7dfef;
+  }
+  .btn-outline:hover:not(:disabled) { background: #f8faff; }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeUp 0.25s ease-out; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Welcome Screen */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--yellow-l);
+    color: #8c6200;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .welcome h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.2;
+    color: var(--navy);
+    font-weight: 900;
+  }
+  .welcome h1 .accent-blue { color: var(--blue); }
+  .welcome h1 .accent-pink { color: var(--pink); }
+  .welcome-lead {
+    font-size: 16px;
+    color: var(--mute);
+    margin: 0 0 22px;
+    max-width: 680px;
+  }
+
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .rule-box {
+    background: #f8faff;
+    border: 1px solid #e4ecfc;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .rule-box .icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .rule-box h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .rule-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--mute);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .field label .req { color: var(--pink); margin-left: 3px; }
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #d7dfef;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.12);
+  }
+
+  .welcome-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .draft-note {
+    display: none;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--green-l);
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .draft-note.show { display: flex; }
+
+  /* Progress Bar & Dot Nav */
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e7ecf7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg, var(--blue), var(--pink));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .dot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .dot-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1.5px solid #d9e1f2;
+    background: #fff;
+    color: var(--mute);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .dot-btn.answered {
+    background: var(--green-l);
+    border-color: rgba(43, 182, 115, 0.45);
+    color: #137a49;
+  }
+  .dot-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* Question Card */
+  .q-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cat-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .cat-printer { background: var(--pink-l); color: #b5215d; }
+  .cat-app { background: var(--blue-l); color: var(--blue-d); }
+  .cat-schedule { background: var(--yellow-l); color: #8c6200; }
+  .cat-role { background: var(--green-l); color: #137a49; }
+  .cat-class { background: #efe9ff; color: #5b31c6; }
+  .q-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--mute);
+  }
+  .q-title {
+    margin: 0 0 12px;
+    font-size: clamp(21px, 3.2vw, 27px);
+    line-height: 1.3;
+    color: var(--navy);
+    font-weight: 900;
+  }
+  .q-scenario {
+    background: #f8faff;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 18px;
+    font-size: 15.5px;
+    color: var(--ink);
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .media-item {
+    background: #f4f7fc;
+    border: 1px solid #e1e8f5;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .media-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(27, 42, 92, 0.12);
+  }
+  .media-item img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background: #eef2fa;
+  }
+  .media-item.contain img {
+    object-fit: contain;
+    background: #fff;
+    padding: 8px;
+  }
+  .media-cap {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #edf1f8;
+  }
+  .media-cap span.zoom-hint {
+    font-size: 11.5px;
+    color: var(--mute);
+    font-weight: 500;
+  }
+
+  .answer-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .save-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--green);
+  }
+  textarea.answer-box {
+    width: 100%;
+    min-height: 150px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1.5px solid #cfd8eb;
+    font-family: inherit;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.answer-box:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.12);
+  }
+
+  .q-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--mute);
+  }
+
+  .q-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .q-nav-right {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Results / Review Screen */
+  .result-banner {
+    background: linear-gradient(135deg, #1b2a5c 0%, #2f6bff 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .result-banner h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 900;
+  }
+  .result-banner p {
+    margin: 0 0 16px;
+    opacity: 0.92;
+    font-size: 15px;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.18);
+    margin-bottom: 14px;
+  }
+  .status-chip.warn {
+    background: rgba(255, 201, 51, 0.25);
+    color: #fff3c4;
+  }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .result-actions .btn-outline {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .result-actions .btn-outline:hover {
+    background: rgba(255,255,255,0.24);
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(27, 42, 92, 0.05);
+  }
+  .review-card h3 {
+    margin: 6px 0 12px;
+    font-size: 18px;
+    color: var(--navy);
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .box-mine, .box-ref {
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    white-space: pre-line;
+  }
+  .box-mine {
+    background: #f6f8fc;
+    border: 1px solid #e1e8f5;
+  }
+  .box-ref {
+    background: var(--green-l);
+    border: 1px solid rgba(43, 182, 115, 0.35);
+  }
+  .box-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+  .box-mine .box-label { color: var(--mute); }
+  .box-ref .box-label { color: #137a49; }
+
+  /* Modal / Lightbox */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(17, 24, 48, 0.72);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .lightbox-inner {
+    position: relative;
+    max-width: 96vw;
+    max-height: 92vh;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  }
+  .lightbox-inner img {
+    display: block;
+    max-width: 92vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+  }
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .confirm-box {
+    max-width: 440px;
+    width: 100%;
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+  .confirm-box h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 20px;
+  }
+  .confirm-box p {
+    margin: 0 0 18px;
+    color: var(--mute);
+    font-size: 14.5px;
+  }
+  .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .rule-grid, .form-row, .compare-grid {
+      grid-template-columns: 1fr;
+    }
+    .topbar-inner { padding: 10px 14px; gap: 8px; }
+    .brand img { height: 22px; }
+    .brand-divider, .brand-title { display: none; }
+    .progress-pill { padding: 4px 10px; font-size: 12px; }
+    .deck-link { padding: 5px 10px; font-size: 12px; white-space: nowrap; }
+    .wrap { padding: 16px 12px 48px; }
+    .card { padding: 18px; }
+    .dot-nav { gap: 6px; }
+    .dot-btn { width: 34px; height: 34px; font-size: 13px; border-radius: 10px; }
+    .media-grid { grid-template-columns: 1fr; }
+    .media-item img { height: 220px; }
+    .q-nav { flex-direction: column-reverse; align-items: stretch; }
+    .q-nav-right { width: 100%; }
+    .q-nav-right .btn, .q-nav > .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="assets/winwin-brown.png" alt="WINWIN 打包勝利" />
+      <span class="brand-divider"></span>
+      <span class="brand-title">AI＋3D 列印師資培訓｜實境考核</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="progress-pill" id="progressPill">1 / 8</span>
+      <a class="deck-link" href="https://is.gd/ineSdg" target="_blank" rel="noopener">參考教學簡報 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- WELCOME VIEW -->
+  <section class="view active" id="viewWelcome">
+    <div class="card welcome">
+      <div class="hero-badge">開書實境考核・共 8 題簡答</div>
+      <h1><span class="accent-blue">AI</span>＋<span class="accent-pink">3D 列印</span><br />師資培訓實境考核</h1>
+      <p class="welcome-lead">
+        這份考核不是背誦測驗，而是模擬實際帶課時會遇到的狀況。上課時你手邊會有指南手冊與網路，所以作答過程中<strong>歡迎隨時查閱教學簡報、上網搜尋或使用任何工具</strong>。
+      </p>
+
+      <div class="rule-grid">
+        <div class="rule-box">
+          <div class="icon">📖</div>
+          <h3>完全開書作答</h3>
+          <p>可隨時點右上角開啟教學簡報，也歡迎上網搜尋或用 AI 協助判斷。</p>
+        </div>
+        <div class="rule-box">
+          <div class="icon">💾</div>
+          <h3>自動暫存進度</h3>
+          <p>每一題的文字都會即時存於本機瀏覽器，不小心重整也不會不見。</p>
+        </div>
+        <div class="rule-box">
+          <div class="icon">✅</div>
+          <h3>送出後一次看詳解</h3>
+          <p>全部 8 題送出完成後，畫面會一次列出所有題目的參考解答供對照。</p>
+        </div>
+      </div>
+
+      <div class="draft-note" id="draftNote">
+        <span>偵測到你先前的作答暫存紀錄，可以接著繼續填寫。</span>
+        <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:13px;" id="clearDraftBtn">清除重填</button>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="teacherName">老師姓名<span class="req">*</span></label>
+          <input id="teacherName" type="text" placeholder="請輸入你的姓名（必填）" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="teacherGroup">場區／梯次（選填）</label>
+          <input id="teacherGroup" type="text" placeholder="例：台北場、台中第一梯" />
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <a class="btn btn-outline" href="https://is.gd/ineSdg" target="_blank" rel="noopener">先開教學簡報放旁邊 ↗</a>
+        <button type="button" class="btn btn-primary" id="startBtn">開始作答（共 8 題） →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION VIEW -->
+  <section class="view" id="viewQuestion">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <nav class="dot-nav" id="dotNav" aria-label="題號導覽"></nav>
+
+    <div class="card">
+      <div class="q-meta">
+        <span class="cat-tag" id="qCat">機台排除</span>
+        <span class="q-num" id="qNum">第 1 題 / 共 8 題</span>
+      </div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="q-scenario" id="qScenario"></div>
+      <div class="media-grid" id="qMedia"></div>
+
+      <div class="answer-label">
+        <label for="answerBox">你的處理方式（簡答）</label>
+        <span class="save-status" id="saveStatus">已自動暫存</span>
+      </div>
+      <textarea id="answerBox" class="answer-box" placeholder="請寫下你會怎麼判斷問題、檢查哪些地方、以及接下來的處理步驟…"></textarea>
+      <div class="q-hint" id="qHint"></div>
+
+      <div class="q-nav">
+        <button type="button" class="btn btn-ghost" id="prevBtn">← 上一題</button>
+        <div class="q-nav-right">
+          <button type="button" class="btn btn-outline" id="backWelcomeBtn">修改姓名</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">下一題 →</button>
+          <button type="button" class="btn btn-pink" id="submitBtn" style="display:none;">送出全部答案並看參考解答 ✓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section class="view" id="viewResults">
+    <div class="result-banner">
+      <div class="status-chip" id="submitChip">✓ 已送出作答紀錄</div>
+      <h2 id="resultHeading">完成考核！以下是你的作答與參考解答</h2>
+      <p id="resultSub"></p>
+      <div class="result-actions">
+        <button type="button" class="btn btn-outline" id="downloadCsvBtn">下載答案（CSV）</button>
+        <button type="button" class="btn btn-outline" id="copyAllBtn">複製全部答案</button>
+        <button type="button" class="btn btn-outline" id="editAgainBtn">返回檢查／補充作答</button>
+      </div>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+  </section>
+</main>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightboxCap"></span>
+      <button type="button" class="btn btn-ghost" style="padding:6px 14px;font-size:13px;" id="closeLightboxBtn">關閉 ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM SUBMIT MODAL -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">確定要送出嗎？</h3>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost" id="confirmCancelBtn">再檢查一下</button>
+      <button type="button" class="btn btn-pink" id="confirmOkBtn">確定送出</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ★ 串接 Google 試算表：部署好 google-apps-script.js 後，
+//   將產生的 /exec 網址貼到下方引號內即可自動寫入 Google Sheet！
+//   （留空時仍可正常作答、本地保存並一鍵下載 CSV／複製答案）
+// ============================================================
+const GAS_WEBAPP_URL = "";
+
+const STORAGE_KEY = "ai3d_teacher_exam_v1";
+
+const QUESTIONS = [
+  {
+    id: "q1",
+    category: "機台排除",
+    catClass: "cat-printer",
+    title: "第一層沒出現線材／底面歪斜不均",
+    scenario:
+      "學生按下列印後，你巡場看到第一層幾乎沒出料，或是像下面兩張照片一樣，有的地方被壓扁貼死、有的地方翹起來歪斜不均。\n\n請問你會怎麼判斷？要操作哪些步驟來排除？",
+    images: [
+      { src: "assets/issue-level-1.jpg", cap: "狀況圖 A：第一層壓太緊／不均勻" },
+      { src: "assets/issue-level-2.jpg", cap: "狀況圖 B：第一層歪斜、線條未貼平" }
+    ],
+    hint: "提示：可以想想「調平／校準」是在解決什麼問題。",
+    refAnswer:
+      "1. 判斷原因：熱床與噴頭的距離不準（太近壓不出料、太遠不黏底盤），需要重新「調平／校準」。\n2. 處理步驟：\n   - 先暫停／停止列印，把底盤上失敗的殘料清理乾淨。\n   - 進入平板或機台的校準／調平流程（可參考簡報內附的調平教學影片）。\n   - 調平完成後重新列印，並確認第一層線條是否均勻貼平底盤後再離開。"
+  },
+  {
+    id: "q2",
+    category: "機台排除",
+    catClass: "cat-printer",
+    title: "模型印到一半，中間出現好幾層中空缺料",
+    scenario:
+      "這顆模型印完取下後，你發現中間有好幾層明顯缺料、像脆餅一樣一捏就裂開，但最底層與最頂層看起來都正常。\n\n請問你會依序檢查哪兩件事？分別怎麼處理？",
+    images: [
+      { src: "assets/issue-missing-layers.jpg", cap: "狀況圖：模型中段好幾層缺料中空" }
+    ],
+    hint: "提示：出料不順要先排除「料捲端的問題」，再處理「噴頭端」。",
+    refAnswer:
+      "1. 先檢查料捲上的「線材有沒有打結」：\n   - 有打結 → 執行退料，把線材拉出來解開打結處，再重新進料。\n2. 如果線材沒有打結：\n   - 代表可能是「噴頭部分堵塞」→ 執行「通噴頭」（可參考簡報內的通噴頭教學影片），確認出料恢復順暢後再重印。"
+  },
+  {
+    id: "q3",
+    category: "機台排除",
+    catClass: "cat-printer",
+    title: "列印中途停機：A 機「沒歸位」vs B 機「有歸位」",
+    scenario:
+      "巡場時同時發現兩台機器都停下來了：\n• A 機：列印頭停在半路／模型上，沒有歸位。\n• B 機：列印頭已經自動回到歸位點（原點），但模型沒印完。\n\n請問這兩種情況的處理方式分別是什麼？為什麼？",
+    images: [
+      { src: "assets/issue-stop-nohome.jpg", cap: "A 機：停在半路，沒有歸位" },
+      { src: "assets/issue-stop-home.jpg", cap: "B 機：已經歸位，但未印完" }
+    ],
+    hint: "提示：請分別寫出 A 機與 B 機的第一步檢查重點。",
+    refAnswer:
+      "• A 機（沒有歸位）：\n  先看平板上跳出什麼狀態碼／錯誤訊息（記錄下來，必要時回報總部）。再試著「重開機」，若重開機後可以正常重印且有順利出料，通常就沒事。\n\n• B 機（已經歸位）：\n  這類多半與出料中斷有關。先檢查線材是否「打結」（有打結 → 退料解結）；若沒打結 → 進行「通噴頭」，確認出料順暢後再重印。"
+  },
+  {
+    id: "q4",
+    category: "機台排除",
+    catClass: "cat-printer",
+    title: "成品表面出現很多細細的拉絲",
+    scenario:
+      "學生的作品印完後，兩個凸起處之間牽了滿滿像蜘蛛網一樣的細絲。\n\n請問可能造成這個現象的兩個常見原因是什麼？分別該怎麼處理？",
+    images: [
+      { src: "assets/issue-stringing.jpg", cap: "狀況圖：模型之間出現明顯拉絲" }
+    ],
+    hint: "提示：一個跟「耗材狀態」有關，一個跟「模型結構／路徑」有關。",
+    refAnswer:
+      "常見原因有兩個：\n1. 線材潮濕（需要烘乾）：若是線材受潮，現場無法直接烘乾時，請拍照／記錄並「通知總部」協助更換或處理。\n2. 模型空跑距離太長（噴頭在兩個區域之間來回移動太多）：檢查並評估「模型是否需要修改」或調整擺放位置與距離。"
+  },
+  {
+    id: "q5",
+    category: "APP／列印設定",
+    catClass: "cat-app",
+    title: "印出來的時間太長，而且還要花很多力氣拆底座",
+    scenario:
+      "學生選好模型準備送印，但在預覽畫面看到列印時間比預期久很多，而且底下一整片厚厚的底座（Raft／底座）非常難拆。\n\n請看 APP 設定畫面截圖：你要教學生點哪裡、改哪個設定？同時左側還可以用哪些基礎調整功能？",
+    images: [
+      { src: "assets/print-settings.jpg", cap: "X-MAKER APP 列印設定畫面", contain: true }
+    ],
+    hint: "提示：看看畫面「右上角」和「左側」工具列。",
+    refAnswer:
+      "1. 點選畫面「右上角的設定」，選擇「無底座」：這樣不但列印時間會變快，印完也不用再花時間拆底座。\n2. 左側工具列可進行簡單模型調整：包含縮放、旋轉、複製、移動等，確認尺寸合理、擺放位置妥當後再送出列印。"
+  },
+  {
+    id: "q6",
+    category: "排程與應變",
+    catClass: "cat-schedule",
+    title: "B 課表 Day 2 突發：2 位底座失敗＋1 位 Hyper3D 帳號有問題",
+    scenario:
+      "這是 3 日 B 課表（NFC 音樂盒）的第二天早上，你剛到教室發現兩個狀況：\n1. 有 2 位學生昨晚過夜列印的「木紋底座（約 4h40m）」失敗了。\n2. 有 1 位學生的 Hyper3D 帳號一直無法登入／沒有額度，導致下午沒辦法生成公仔。\n\n請問你今天的排程要怎麼調整，才能不影響晚上全員過夜印公仔？",
+    images: [
+      { src: "assets/musicbox-overview.png", cap: "NFC 音樂盒組件示意圖", contain: true }
+    ],
+    hint: "提示：B 課表第二天「早上」和「中午」各排了什麼？補印底座要從什麼時候開始？",
+    refAnswer:
+      "1. 針對 2 位木紋底座失敗的學生：\n   - 第二天「早上」先讓全員統一印「上蓋（約 2h）」；\n   - 等上蓋印好後，「中午開始」安排這 2 位學生「補印底座」（不用補印底座的學生則可自由列印到 16:00），確保晚上 16:20 可以準時開始過夜列印公仔。\n   - 若真的來不及，課前也要先準備 1–2 個木紋底座備品應急。\n\n2. 針對 Hyper3D 帳號異常的學生：\n   - 先確認帳號登入狀況與是否還有額度；課前就應先測試備用帳號／協助解決登入。\n   - 若真的來不及生成公仔，Day 3 可視情況改用備用公仔模型（如貓咪太空人）或現場共用的備案模型，確保每位學生都能順利完成音樂盒主線。"
+  },
+  {
+    id: "q7",
+    category: "教學角色與引導",
+    catClass: "cat-role",
+    title: "小配件插不緊一直掉，老師該怎麼帶？",
+    scenario:
+      "學生用 DrawX 設計了一個小飾品，想插進音樂盒上蓋自己挖的卡榫洞，但印出來試裝後發現太鬆、一倒過來就掉出來。\n\n請說明在這個課程情境裡，「Teacher」和「Mentor」兩種角色分別是什麼？遇到學生這個狀況你會怎麼引導？",
+    images: [
+      { src: "assets/nametag-hands.jpg", cap: "實測零件卡榫鬆緊度" }
+    ],
+    hint: "提示：什麼時候當 Teacher？什麼時候當 Mentor？",
+    refAnswer:
+      "• Teacher 角色：在教學「上課規則、軟體工具操作、機台安全與流程」時，需要清楚示範與給出明確步驟（例如提醒尺寸調整工具怎麼用、列印注意什麼）。\n• Mentor 角色：在「引導創作發想、陪學生試錯與解決問題」時，不直接幫學生改好數值。\n\n• 實際引導：\n  先用 Mentor 的方式請學生自己感受「鬆緊」，問他：「為什麼會掉出來？你覺得要變大一點還是變小一點？大概差幾 mm？」讓學生自己決定修改方向，再回到 Teacher 的角色協助確認軟體操作正確，體驗完整的 Maker 精神。"
+  },
+  {
+    id: "q8",
+    category: "課堂突發與家長應變",
+    catClass: "cat-class",
+    title: "搶線材起爭執＋家長問了你不確定的退費／跨區規定",
+    scenario:
+      "同一堂課中接連發生兩件事：\n1. 兩位學生因為都想要最後一捲「藍色線材」而吵起來，快要哭了。\n2. 下課接送時，一位家長走過來問你：「如果孩子明天臨時生病不能來，可以退費還是改到別的場次上課嗎？」而你對這個規定其實不確定。\n\n請問這兩個狀況你分別會怎麼處理？",
+    images: [],
+    hint: "提示：記住原則——情緒先安撫、規則公平；不確定的行政／退費問題千萬不要自己亂承諾！",
+    refAnswer:
+      "1. 搶線材起爭執：\n   - 先安撫雙方情緒、分開對話，避免當眾責備。\n   - 清楚說明現場線材以實際顏色為準，提供公平解決方式（例如：猜拳決定先後、看哪個零件較小先印完再換手、或先用其他相近色／之後主線外再補印）。\n\n2. 家長詢問不確定的退費／跨區規定：\n   - 絕對不要自行猜測或現場承諾！\n   - 禮貌回應：「這部分涉及行政與各場次規定，我馬上幫您向總部／行政人員確認，再給您最準確的回覆。」同時記下家長姓名與聯絡方式，立刻回報總部處理。"
+  }
+];
+
+let state = {
+  name: "",
+  group: "",
+  currentIndex: 0,
+  answers: {},
+  submitted: false,
+  submittedAt: null,
+  sheetSent: false
+};
+
+// DOM refs
+const viewWelcome = document.getElementById("viewWelcome");
+const viewQuestion = document.getElementById("viewQuestion");
+const viewResults = document.getElementById("viewResults");
+const progressPill = document.getElementById("progressPill");
+const progressFill = document.getElementById("progressFill");
+const dotNav = document.getElementById("dotNav");
+
+const teacherName = document.getElementById("teacherName");
+const teacherGroup = document.getElementById("teacherGroup");
+const draftNote = document.getElementById("draftNote");
+const clearDraftBtn = document.getElementById("clearDraftBtn");
+const startBtn = document.getElementById("startBtn");
+
+const qCat = document.getElementById("qCat");
+const qNum = document.getElementById("qNum");
+const qTitle = document.getElementById("qTitle");
+const qScenario = document.getElementById("qScenario");
+const qMedia = document.getElementById("qMedia");
+const answerBox = document.getElementById("answerBox");
+const saveStatus = document.getElementById("saveStatus");
+const qHint = document.getElementById("qHint");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const submitBtn = document.getElementById("submitBtn");
+const backWelcomeBtn = document.getElementById("backWelcomeBtn");
+
+const submitChip = document.getElementById("submitChip");
+const resultSub = document.getElementById("resultSub");
+const reviewList = document.getElementById("reviewList");
+const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+const copyAllBtn = document.getElementById("copyAllBtn");
+const editAgainBtn = document.getElementById("editAgainBtn");
+
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCap = document.getElementById("lightboxCap");
+const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+const confirmModal = document.getElementById("confirmModal");
+const confirmTitle = document.getElementById("confirmTitle");
+const confirmText = document.getElementById("confirmText");
+const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+const confirmOkBtn = document.getElementById("confirmOkBtn");
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      state = {
+        name: saved.name || "",
+        group: saved.group || "",
+        currentIndex: Math.min(Math.max(0, saved.currentIndex || 0), QUESTIONS.length - 1),
+        answers: saved.answers || {},
+        submitted: Boolean(saved.submitted),
+        submittedAt: saved.submittedAt || null,
+        sheetSent: Boolean(saved.sheetSent)
+      };
+    }
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
+function showView(name) {
+  [viewWelcome, viewQuestion, viewResults].forEach((v) => v.classList.remove("active"));
+  if (name === "welcome") {
+    viewWelcome.classList.add("active");
+    progressPill.classList.remove("show");
+  } else if (name === "question") {
+    viewQuestion.classList.add("active");
+    progressPill.classList.add("show");
+  } else {
+    viewResults.classList.add("active");
+    progressPill.classList.remove("show");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderDots() {
+  dotNav.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dot-btn";
+    btn.textContent = String(idx + 1);
+    const hasAns = (state.answers[q.id] || "").trim().length > 0;
+    if (hasAns) btn.classList.add("answered");
+    if (idx === state.currentIndex) btn.classList.add("active");
+    btn.addEventListener("click", () => {
+      state.currentIndex = idx;
+      saveState();
+      renderQuestion();
+    });
+    dotNav.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const idx = state.currentIndex;
+  const q = QUESTIONS[idx];
+  const total = QUESTIONS.length;
+
+  progressPill.textContent = `${idx + 1} / ${total}`;
+  progressFill.style.width = `${((idx + 1) / total) * 100}%`;
+  renderDots();
+
+  qCat.textContent = q.category;
+  qCat.className = `cat-tag ${q.catClass}`;
+  qNum.textContent = `第 ${idx + 1} 題 / 共 ${total} 題`;
+  qTitle.textContent = q.title;
+  qScenario.textContent = q.scenario;
+  qHint.textContent = q.hint || "";
+
+  qMedia.innerHTML = "";
+  if (q.images && q.images.length) {
+    qMedia.style.display = "grid";
+    q.images.forEach((im) => {
+      const wrap = document.createElement("div");
+      wrap.className = "media-item" + (im.contain ? " contain" : "");
+      const img = document.createElement("img");
+      img.src = im.src;
+      img.alt = im.cap;
+      img.loading = "lazy";
+      const cap = document.createElement("div");
+      cap.className = "media-cap";
+      cap.innerHTML = `<span>${im.cap}</span><span class="zoom-hint">點擊放大 🔍</span>`;
+      wrap.appendChild(img);
+      wrap.appendChild(cap);
+      wrap.addEventListener("click", () => openLightbox(im.src, im.cap));
+      qMedia.appendChild(wrap);
+    });
+  } else {
+    qMedia.style.display = "none";
+  }
+
+  answerBox.value = state.answers[q.id] || "";
+  saveStatus.textContent = answerBox.value.trim() ? "已自動暫存" : "輸入後會自動暫存";
+
+  prevBtn.disabled = idx === 0;
+  if (idx === total - 1) {
+    nextBtn.style.display = "none";
+    submitBtn.style.display = "inline-flex";
+  } else {
+    nextBtn.style.display = "inline-flex";
+    submitBtn.style.display = "none";
+  }
+}
+
+function openLightbox(src, cap) {
+  lightboxImg.src = src;
+  lightboxImg.alt = cap;
+  lightboxCap.textContent = cap;
+  lightboxModal.classList.add("open");
+}
+
+function closeLightbox() {
+  lightboxModal.classList.remove("open");
+  lightboxImg.src = "";
+}
+
+function buildPayload() {
+  return {
+    name: state.name.trim(),
+    group: state.group.trim(),
+    answers: {
+      q1: (state.answers.q1 || "").trim(),
+      q2: (state.answers.q2 || "").trim(),
+      q3: (state.answers.q3 || "").trim(),
+      q4: (state.answers.q4 || "").trim(),
+      q5: (state.answers.q5 || "").trim(),
+      q6: (state.answers.q6 || "").trim(),
+      q7: (state.answers.q7 || "").trim(),
+      q8: (state.answers.q8 || "").trim()
+    },
+    submittedAt: state.submittedAt || new Date().toISOString()
+  };
+}
+
+async function submitExam() {
+  state.submittedAt = new Date().toISOString();
+  state.submitted = true;
+  state.sheetSent = false;
+
+  const payload = buildPayload();
+
+  if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith("https://")) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "送出中…";
+    try {
+      await fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      state.sheetSent = true;
+    } catch (err) {
+      state.sheetSent = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "送出全部答案並看參考解答 ✓";
+    }
+  }
+
+  saveState();
+  renderResults();
+  showView("results");
+}
+
+function renderResults() {
+  if (state.sheetSent) {
+    submitChip.className = "status-chip";
+    submitChip.textContent = "✓ 已送出並寫入 Google 試算表";
+    resultSub.textContent = `${state.name || "老師"}，你的 8 題作答已完成送出。下方已一次列出所有題目的參考解答，歡迎對照檢視。`;
+  } else if (!GAS_WEBAPP_URL) {
+    submitChip.className = "status-chip warn";
+    submitChip.textContent = "✓ 已完成作答並保存在本機（試算表收卷網址尚未設定）";
+    resultSub.textContent = `${state.name || "老師"}，你的答案已安全儲存在這個裝置中。你可以點下方「下載答案（CSV）」或「複製全部答案」回傳給講師，並直接對照參考解答。`;
+  } else {
+    submitChip.className = "status-chip warn";
+    submitChip.textContent = "⚠ 網路送出失敗，答案已保存在本機";
+    resultSub.textContent = `請點下方「下載答案（CSV）」或「複製全部答案」留存，避免紀錄遺失。`;
+  }
+
+  reviewList.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "review-card";
+    const mine = (state.answers[q.id] || "").trim() || "（未填寫）";
+
+    const header = document.createElement("div");
+    header.className = "q-meta";
+    header.innerHTML = `<span class="cat-tag ${q.catClass}">${q.category}</span><span class="q-num">第 ${idx + 1} 題</span>`;
+
+    const h3 = document.createElement("h3");
+    h3.textContent = q.title;
+
+    const grid = document.createElement("div");
+    grid.className = "compare-grid";
+
+    const mineBox = document.createElement("div");
+    mineBox.className = "box-mine";
+    const mineLabel = document.createElement("div");
+    mineLabel.className = "box-label";
+    mineLabel.textContent = "你的作答";
+    const mineBody = document.createElement("div");
+    mineBody.textContent = mine;
+    mineBox.appendChild(mineLabel);
+    mineBox.appendChild(mineBody);
+
+    const refBox = document.createElement("div");
+    refBox.className = "box-ref";
+    const refLabel = document.createElement("div");
+    refLabel.className = "box-label";
+    refLabel.textContent = "參考解答";
+    const refBody = document.createElement("div");
+    refBody.textContent = q.refAnswer;
+    refBox.appendChild(refLabel);
+    refBox.appendChild(refBody);
+
+    grid.appendChild(mineBox);
+    grid.appendChild(refBox);
+
+    card.appendChild(header);
+    card.appendChild(h3);
+    card.appendChild(grid);
+    reviewList.appendChild(card);
+  });
+}
+
+function csvEscape(v) {
+  const s = String(v ?? "").replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+function downloadCsv() {
+  const payload = buildPayload();
+  const headers = [
+    "提交時間", "姓名", "場區/梯次",
+    "Q1_第一層無出料", "Q2_中空缺料", "Q3_停機比較", "Q4_拉絲",
+    "Q5_列印設定", "Q6_B課表補印與帳號", "Q7_Teacher與Mentor", "Q8_突發與家長"
+  ];
+  const row = [
+    new Date(payload.submittedAt).toLocaleString("zh-TW", { hour12: false }),
+    payload.name,
+    payload.group,
+    payload.answers.q1, payload.answers.q2, payload.answers.q3, payload.answers.q4,
+    payload.answers.q5, payload.answers.q6, payload.answers.q7, payload.answers.q8
+  ];
+  const csv = "\uFEFF" + headers.map(csvEscape).join(",") + "\n" + row.map(csvEscape).join(",") + "\n";
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const safeName = (payload.name || "teacher").replace(/[\\/:*?"<>|]/g, "_");
+  a.download = `AI3D考核_${safeName}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function copyAllText() {
+  const payload = buildPayload();
+  const lines = [
+    `【AI＋3D 列印師資培訓｜實境考核作答】`,
+    `姓名：${payload.name}`,
+    `場區／梯次：${payload.group || "未填"}`,
+    `提交時間：${new Date(payload.submittedAt).toLocaleString("zh-TW", { hour12: false })}`,
+    ""
+  ];
+  QUESTIONS.forEach((q, idx) => {
+    lines.push(`Q${idx + 1}｜${q.title}`);
+    lines.push(payload.answers[q.id] || "（未填寫）");
+    lines.push("");
+  });
+  const text = lines.join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = copyAllBtn.textContent;
+    copyAllBtn.textContent = "已複製 ✓";
+    setTimeout(() => { copyAllBtn.textContent = orig; }, 1800);
+  } catch (e) {
+    alert("瀏覽器不支援自動複製，請改點「下載答案（CSV）」。");
+  }
+}
+
+function askConfirmSubmit() {
+  const blanks = [];
+  QUESTIONS.forEach((q, idx) => {
+    if (!(state.answers[q.id] || "").trim()) blanks.push(`第 ${idx + 1} 題`);
+  });
+  if (blanks.length > 0) {
+    confirmTitle.textContent = `還有 ${blanks.length} 題未填寫，確定要送出嗎？`;
+    confirmText.textContent = `尚未填寫：${blanks.join("、")}。送出後會立刻顯示全部 8 題的參考解答。`;
+  } else {
+    confirmTitle.textContent = "確定送出全部 8 題答案嗎？";
+    confirmText.textContent = "送出後將儲存你的作答紀錄，並一次顯示所有題目的參考解答。";
+  }
+  confirmModal.classList.add("open");
+}
+
+// Event Listeners
+startBtn.addEventListener("click", () => {
+  const nm = teacherName.value.trim();
+  if (!nm) {
+    teacherName.focus();
+    teacherName.style.borderColor = "#ef4f8f";
+    teacherName.placeholder = "請先輸入你的姓名喔！";
+    return;
+  }
+  teacherName.style.borderColor = "";
+  state.name = nm;
+  state.group = teacherGroup.value.trim();
+  saveState();
+  renderQuestion();
+  showView("question");
+});
+
+clearDraftBtn.addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  state = { name: "", group: "", currentIndex: 0, answers: {}, submitted: false, submittedAt: null, sheetSent: false };
+  teacherName.value = "";
+  teacherGroup.value = "";
+  draftNote.classList.remove("show");
+});
+
+let saveTimer = null;
+answerBox.addEventListener("input", () => {
+  const q = QUESTIONS[state.currentIndex];
+  state.answers[q.id] = answerBox.value;
+  saveStatus.textContent = "儲存中…";
+  renderDots();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveState();
+    saveStatus.textContent = "已自動暫存 ✓";
+  }, 200);
+});
+
+prevBtn.addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    saveState();
+    renderQuestion();
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (state.currentIndex < QUESTIONS.length - 1) {
+    state.currentIndex += 1;
+    saveState();
+    renderQuestion();
+  }
+});
+
+backWelcomeBtn.addEventListener("click", () => {
+  teacherName.value = state.name;
+  teacherGroup.value = state.group;
+  showView("welcome");
+});
+
+submitBtn.addEventListener("click", askConfirmSubmit);
+confirmCancelBtn.addEventListener("click", () => confirmModal.classList.remove("open"));
+confirmOkBtn.addEventListener("click", () => {
+  confirmModal.classList.remove("open");
+  submitExam();
+});
+
+downloadCsvBtn.addEventListener("click", downloadCsv);
+copyAllBtn.addEventListener("click", copyAllText);
+editAgainBtn.addEventListener("click", () => {
+  renderQuestion();
+  showView("question");
+});
+
+closeLightboxBtn.addEventListener("click", closeLightbox);
+lightboxModal.addEventListener("click", (e) => {
+  if (e.target === lightboxModal) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeLightbox();
+    confirmModal.classList.remove("open");
+  }
+});
+
+// Init
+loadState();
+teacherName.value = state.name;
+teacherGroup.value = state.group;
+const hasAnyAnswer = Object.values(state.answers || {}).some((v) => String(v || "").trim().length > 0);
+if (hasAnyAnswer || state.name) {
+  draftNote.classList.add("show");
+}
+</script>
+</body>
+</html>
