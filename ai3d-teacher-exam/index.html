@@ -833,7 +833,7 @@
 //   將產生的 /exec 網址貼到下方引號內即可自動寫入 Google Sheet！
 //   （留空時仍可正常作答、本地保存並一鍵下載 CSV／複製答案）
 // ============================================================
-const GAS_WEBAPP_URL = "";
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwEpNNqacaUOlI-IuXKOBk-LABJS4QrJPfP9fGrh6QszsZaXiYCD8WgMKayMhQsQnZn/exec";
 
 const STORAGE_KEY = "ai3d_teacher_exam_v1";
 
@@ -928,15 +928,15 @@ const QUESTIONS = [
     id: "q7",
     category: "教學角色與引導",
     catClass: "cat-role",
-    title: "小配件插不緊一直掉，老師該怎麼帶？",
+    title: "自己做的鑰匙圈洞太小，鑰匙圈穿不過去，該怎麼帶？",
     scenario:
-      "學生用 DrawX 設計了一個小飾品，想插進音樂盒上蓋自己挖的卡榫洞，但印出來試裝後發現太鬆、一倒過來就掉出來。\n\n請說明在這個課程情境裡，「Teacher」和「Mentor」兩種角色分別是什麼？遇到學生這個狀況你會怎麼引導？",
+      "學生自己設計並印好了一個 3D 列印鑰匙圈吊飾，準備裝上金屬鑰匙圈時，發現吊飾上的洞開太小了，金屬鑰匙圈根本穿不過去。\n\n請說明在這個課程情境裡，「Teacher」和「Mentor」兩種角色分別是什麼？遇到學生這個狀況你會怎麼引導？",
     images: [
-      { src: "assets/nametag-hands.jpg", cap: "實測零件卡榫鬆緊度" }
+      { src: "assets/q7-keychain-hole.jpg", cap: "鑰匙圈吊飾的孔洞太小，金屬環穿不過去" }
     ],
     hint: "提示：什麼時候當 Teacher？什麼時候當 Mentor？",
     refAnswer:
-      "• Teacher 角色：在教學「上課規則、軟體工具操作、機台安全與流程」時，需要清楚示範與給出明確步驟（例如提醒尺寸調整工具怎麼用、列印注意什麼）。\n• Mentor 角色：在「引導創作發想、陪學生試錯與解決問題」時，不直接幫學生改好數值。\n\n• 實際引導：\n  先用 Mentor 的方式請學生自己感受「鬆緊」，問他：「為什麼會掉出來？你覺得要變大一點還是變小一點？大概差幾 mm？」讓學生自己決定修改方向，再回到 Teacher 的角色協助確認軟體操作正確，體驗完整的 Maker 精神。"
+      "• Teacher 角色：在教學「上課規則、軟體工具操作、機台安全與流程」時，需要清楚示範與給出明確步驟（例如提醒怎麼調整孔洞直徑、怎麼測量金屬環粗細、重新切片列印）。\n• Mentor 角色：在「引導創作發想、陪學生試錯與解決問題」時，不直接幫學生改好模型。\n\n• 實際引導：\n  先用 Mentor 的方式陪學生一起觀察與量測：「鑰匙圈環有多粗？你現在的洞留多大？你覺得改成多大才穿得過又不會斷掉？」讓學生自己決定修改方案（例如放大孔洞直徑或重新挖洞），再回到 Teacher 角色確認軟體操作與列印條件正確，體驗完整的 Maker 精神。"
   },
   {
     id: "q8",
